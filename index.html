@@ -217,7 +217,7 @@ footer p{font-size:20px}
   <div class="wrap">
     <section class="sec" id="hotSec" aria-labelledby="hotH">
       <h2 id="hotH" class="rv">🔥 最常用</h2>
-      <p class="hint rv">依您近 75 天開過幾天＋點擊次數自動排序，越用越準</p>
+      <p class="hint rv">前 10 個是您指定的常用順序；後面再依兩台電腦近 75 天開過幾天自動補上</p>
       <div class="hot" id="hot"></div>
     </section>
 
@@ -308,10 +308,14 @@ function itemHTML(it,opt){
 
 /* ── 最常用 ── */
 function renderHot(){
-  var seen={},list=G.items.filter(function(it){return it.s&&score(it)>0}).sort(function(a,b){return score(b)-score(a)}).filter(function(it){var k=norm(it.u);if(seen[k])return false;seen[k]=1;return true}).slice(0,8);
-  $("#hot").innerHTML=list.map(function(it,i){var s=SER[it.s];
-    var m=it.h?("開過 "+it.h+" 天"):("點過 "+it.c+" 次");
-    return '<a class="hb" style="--c:'+s.color+'" href="'+esc(it.u)+'" target="_blank" rel="noopener" data-u="'+esc(it.u)+'"><span class="rk">'+(i+1)+'</span><span class="n">'+esc(it.n)+'</span><span class="m">'+m+'・'+esc(s.short)+"</span></a>"}).join("");
+  /* 教練親口排的常用置頂（G.pin）排最前面，後面再補自動排序的，共 12 格 */
+  var pins=(G.pin||[]).map(function(p){return {it:G.items[p[0]],lb:p[1]}}).filter(function(p){return p.it}),pu={};
+  pins.forEach(function(p){pu[p.it.u]=1});
+  var seen={},auto=G.items.filter(function(it){return it.s&&score(it)>0&&!pu[it.u]}).sort(function(a,b){return score(b)-score(a)}).filter(function(it){var k=norm(it.u);if(seen[k])return false;seen[k]=1;return true}).slice(0,Math.max(0,12-pins.length));
+  var list=pins.concat(auto.map(function(it){return {it:it}}));
+  $("#hot").innerHTML=list.map(function(p,i){var it=p.it,s=SER[it.s]||{color:"#e8c170",short:"其他作品"};
+    var m=p.lb?esc(p.lb):((it.h?("開過 "+it.h+" 天"):("點過 "+it.c+" 次"))+"・"+esc(s.short));
+    return '<a class="hb'+(p.lb?' pin':'')+'" style="--c:'+s.color+'" href="'+esc(it.u)+'" target="_blank" rel="noopener" data-u="'+esc(it.u)+'"><span class="rk">'+(i+1)+'</span><span class="n">'+esc(it.n)+'</span><span class="m">'+m+"</span></a>"}).join("");
 }
 
 /* ── 六大系列卡 ── */
@@ -428,7 +432,7 @@ function intro(){
 function uniqCount(){var s={};G.items.forEach(function(it){s[norm(it.u)]=1});return Object.keys(s).length}
 
 /* ── ④ 亮點＋雷射說明卡（第一次來才出現；右上角「?」可再看） ── */
-var steps=[["#q","找不到？直接打字","打作品名稱的任何一個字，一次搜尋全部作品——連人名、網址都找得到。"],["#hotSec","最常用，自動排序","依您近 75 天開過幾天、點過幾次排出前 8 名。您在這頁點越多，排得越準。"],["#tiles","六大系列","點任何一張卡，裡面依「每天用／後台／作品與報告」分好了。虛線框的漫畫，跟團隊計劃是同一脈絡。"]],si=0;
+var steps=[["#q","找不到？直接打字","打作品名稱的任何一個字，一次搜尋全部作品——連人名、網址都找得到。"],["#hotSec","最常用，照您的順序","前 10 個是您指定的常用項目，後面依聯想 Comet＋Mac Chrome 近 75 天開過幾天自動補上。"],["#tiles","六大系列","點任何一張卡，裡面依「每天用／後台／作品與報告」分好了。虛線框的漫畫，跟團隊計劃是同一脈絡。"]],si=0;
 var tour=$("#tour");
 function showStep(){var st=steps[si],el=$(st[0]);if(!el){endTour();return}
   el.scrollIntoView({block:"center",behavior:RM?"auto":"smooth"});
