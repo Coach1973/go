@@ -286,7 +286,7 @@ var G=window.GO, API="/api/coach888/", P="go::";
 var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
 var RM=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
 var SER={};G.series.forEach(function(s){SER[s.id]=s});
-var PH={team:"#3a2a12",rongtree:"#1f3a26",bni:"#3a1a1a",comic:"#3a2630",jarvis:"#16283a",milestone:"#3a2a14"};
+var PH={team:"#3a2a12",rongtree:"#1f3a26",bni:"#3a1a1a",comic:"#3a2630",jarvis:"#16283a",milestone:"#3a2a14",pick:"#12303a",bnipick:"#3a2216"};
 function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function norm(u){u=String(u).trim().replace(/^https?:\/\//,"").split("#")[0];var i=u.indexOf("/"),h=i<0?u:u.slice(0,i),r=i<0?"":u.slice(i+1);return (h+"/"+r.split("?")[0]).replace(/\/+$/,"").toLowerCase()}
 function score(it){return (it.h||0)*2+(it.c||0)}
@@ -321,7 +321,7 @@ function renderHot(){
 /* ── 六大系列卡 ── */
 function count(s){var n=s.more.length;s.groups.forEach(function(g){n+=g.i.length});return n}
 function renderTiles(){
-  var order=["team","comic","rongtree","bni","jarvis","milestone"];
+  var order=["team","pick","bnipick","comic","rongtree","bni","jarvis","milestone"];
   $("#tiles").innerHTML=order.map(function(id){var s=SER[id],big=id==="team",fam=!!s.family;
     var tools="";if(big){var g=s.groups[0];tools='<div class="tools3">'+g.i.map(function(i){var it=G.items[i];return '<a href="'+esc(it.u)+'" target="_blank" rel="noopener" data-u="'+esc(it.u)+'">'+(["🧩","🎨","✨"][g.i.indexOf(i)]||"•")+" "+esc(it.n)+"</a>"}).join("")+"</div>"}
     return '<div class="tile'+(big?" big":"")+(fam?" fam":"")+' rv" style="--c:'+s.color+';--pc:'+PH[id]+'">'+
@@ -384,7 +384,7 @@ function doSearch(){
   G.items.forEach(function(it){var k=norm(it.u);if(seen[k])return;var s=SER[it.s];var hay=(it.n+" "+(it.d||"")+" "+(it.f||"")+" "+it.u+" "+(s?s.name+" "+s.short:"")).toLowerCase();
     if(words.every(function(w){return hay.indexOf(w)>=0})){seen[k]=1;hits.push(it)}});
   hits.sort(function(a,b){return (b.n.toLowerCase().indexOf(words[0])===0)-(a.n.toLowerCase().indexOf(words[0])===0)||score(b)-score(a)});
-  var by={},orderK=["team","comic","rongtree","bni","jarvis","milestone",""];hits.forEach(function(it){(by[it.s]=by[it.s]||[]).push(it)});
+  var by={},orderK=["pick","bnipick","team","comic","rongtree","bni","jarvis","milestone",""];hits.forEach(function(it){(by[it.s]=by[it.s]||[]).push(it)});
   var h='<p class="rh">找到 '+hits.length+' 項 <small>（搜尋「'+esc(q.value.trim())+'」）</small></p>';
   if(!hits.length)h+='<p class="empty">沒有找到。換個關鍵字試試，例如人名的其中一個字、「後台」、「BNI」。</p>';
   orderK.forEach(function(k){var a=by[k];if(!a)return;var s=SER[k];
