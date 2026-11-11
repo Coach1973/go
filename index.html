@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0b0b0c">
+<meta name="apple-mobile-web-app-title" content="大樹入口">
+<meta name="description" content="大樹教練的總入口：六大系列、最常用排行、全部作品一次搜尋。">
+<title>大樹入口</title>
+<link rel="icon" href="images/icon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/* 大樹入口 2026-11-11｜版面在這支檔案、內容在 data.js（⑥ 內容和版面分開）。字最小 20px。 */
+:root{--bg:#0b0b0c;--s1:#151517;--s2:#1d1d20;--line:rgba(232,193,112,.28);--tx:#f6f2e9;--mu:#d3cab8;--gold:#e8c170;--gold2:#f6dc9c;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font-family:"Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;font-size:20px;line-height:1.55;min-height:100vh}
+a{color:inherit}
+button{font-family:inherit;font-size:20px;cursor:pointer}
+img{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+
+/* ── 表頭（往下捲固定） ── */
+.top{position:sticky;top:0;z-index:50;background:rgba(11,11,12,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:12px;height:66px}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;font-weight:900;font-size:22px;color:var(--gold2);white-space:nowrap;flex:none}
+.brand i{font-style:normal}
+.sbox{position:relative;flex:1;min-width:0}
+.sbox input{width:100%;height:46px;border-radius:23px;border:1px solid var(--line);background:var(--s1);color:var(--tx);font-family:inherit;font-size:20px;padding:0 44px 0 18px}
+.sbox input::placeholder{color:#b9b09f}
+.sbox button{position:absolute;right:6px;top:5px;width:36px;height:36px;border-radius:50%;border:0;background:var(--s2);color:var(--tx)}
+.help{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--s1);color:var(--gold2);font-weight:900}
+
+/* ── 主視覺：⑧捲動縮框＋⑬取景器開場＋⑦粒子＋⑪文字升起＋⑨滾輪數字 ── */
+.hero{padding:0}
+.hero-frame{--p:0;position:relative;overflow:hidden;aspect-ratio:16/9;max-height:440px;width:100%;background:#2a1d0c;
+  transform:scale(calc(1 - .05*var(--p)));border-radius:calc(24px*var(--p));transform-origin:50% 0;will-change:transform}
+@media(min-width:900px){.hero-frame{aspect-ratio:auto;height:440px}}
+.hero-frame img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;transition:filter .7s ease,transform 1.2s ease}
+.hero-frame::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 22%,rgba(8,8,9,.55) 55%,rgba(8,8,9,.93) 100%);pointer-events:none}
+#pt{position:absolute;left:0;right:0;bottom:0;width:100%;height:55%;z-index:1;pointer-events:none;opacity:.85}
+.vf{position:absolute;inset:7%;z-index:3;pointer-events:none;opacity:0;transition:inset .55s cubic-bezier(.2,.8,.2,1),opacity .3s}
+.vf b{position:absolute;width:34px;height:34px;border:3px solid var(--gold2)}
+.vf b:nth-child(1){left:0;top:0;border-right:0;border-bottom:0}.vf b:nth-child(2){right:0;top:0;border-left:0;border-bottom:0}
+.vf b:nth-child(3){left:0;bottom:0;border-right:0;border-top:0}.vf b:nth-child(4){right:0;bottom:0;border-left:0;border-top:0}
+.flash{position:absolute;inset:0;z-index:4;background:#fff;opacity:0;pointer-events:none}
+.intro .vf{inset:20%;opacity:1}.intro .hero-frame img{filter:blur(12px) saturate(.6);transform:scale(1.06)}
+.focus .vf{inset:6%}
+.shoot .flash{animation:flash .45s ease-out}
+@keyframes flash{0%{opacity:.6}100%{opacity:0}}
+.hero-txt{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:0 20px 18px}
+.hero h1{font-weight:900;font-size:34px;line-height:1.2;letter-spacing:.02em;text-shadow:0 2px 18px rgba(0,0,0,.7)}
+@media(min-width:700px){.hero h1{font-size:46px}.hero-txt{padding:0 40px 30px}}
+.rl{display:block;overflow:hidden}
+.rl>span{display:inline-block;transform:translateY(110%);opacity:0;transition:transform .75s cubic-bezier(.2,.8,.2,1),opacity .75s}
+.up .rl>span{transform:none;opacity:1}
+.up .rl:nth-child(2)>span{transition-delay:.12s}
+.stats{margin-top:6px;font-size:20px;color:#f1e6cc;text-shadow:0 1px 10px rgba(0,0,0,.8);display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center}
+.odo{display:inline-flex;height:1.25em;overflow:hidden;font-weight:900;color:var(--gold2);font-variant-numeric:tabular-nums;vertical-align:bottom}
+.odo span{display:block;height:1.25em;line-height:1.25em;overflow:hidden}
+.odo span i{display:block;font-style:normal;transition:transform 1.4s cubic-bezier(.2,.8,.2,1)}
+.odo span i b{display:block;height:1.25em;font-weight:900}
+
+/* ── 區塊共用 ── */
+.sec{padding:30px 0 6px}
+.sec h2{font-size:26px;font-weight:900;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.sec h2 small{font-size:20px;color:var(--mu);font-weight:500}
+.sec .hint{color:var(--mu);margin:2px 0 14px}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .6s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+/* ── 最常用 ── */
+.hot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(min-width:760px){.hot{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.hb{position:relative;display:flex;flex-direction:column;gap:4px;padding:12px 12px 12px 18px;border-radius:14px;background:var(--s1);border:1px solid var(--line);text-decoration:none;min-height:96px;transition:transform .15s,border-color .15s}
+.hb::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:5px;border-radius:0 4px 4px 0;background:var(--c,var(--gold))}
+.hb:hover,.hb:focus-visible{transform:translateY(-2px);border-color:var(--c,var(--gold))}
+.hb .n{font-weight:700;font-size:21px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hb .m{font-size:20px;color:var(--mu);margin-top:auto}
+.rk{position:absolute;right:10px;top:8px;font-size:20px;font-weight:900;color:var(--c,var(--gold));opacity:.9}
+
+/* ── 六大系列卡（⑭ 圖片先佔位、載入才淡入，不跳版） ── */
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:900px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tile{position:relative;display:flex;flex-direction:column;border-radius:var(--r);overflow:hidden;background:var(--s1);border:1px solid var(--line);text-decoration:none;color:inherit;text-align:left;transition:transform .2s,border-color .2s}
+.tile:hover,.tile:focus-visible{transform:translateY(-3px);border-color:var(--c)}
+.ph{position:relative;aspect-ratio:16/9;background:var(--pc,#2a2216);overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}
+.ph img.ld{opacity:1}
+.tile .tb{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
+.tile .tt{font-size:22px;font-weight:900;line-height:1.3;color:var(--c)}
+.tile .tg{font-size:20px;color:var(--mu);line-height:1.45}
+.tile .ct{font-size:20px;color:var(--tx);margin-top:auto;padding-top:4px}
+.tile.big{grid-column:1/-1}
+@media(min-width:900px){.tile.big{grid-column:span 2;grid-row:span 2}.tile.big .ph{aspect-ratio:auto;flex:1;min-height:260px}}
+.tile.fam{border-style:dashed}
+.ribbon{position:absolute;left:10px;top:10px;z-index:2;background:rgba(11,11,12,.86);color:var(--c);border:1px solid var(--c);border-radius:999px;padding:2px 12px;font-size:20px;font-weight:700}
+.tools3{display:grid;grid-template-columns:1fr;gap:8px;margin-top:8px}
+@media(min-width:560px){.tools3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tools3 a{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;background:rgba(232,193,112,.12);border:1px solid rgba(232,193,112,.5);text-decoration:none;font-weight:700;font-size:20px;color:var(--gold2)}
+.tools3 a:hover{background:rgba(232,193,112,.22)}
+.open{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-weight:700;color:var(--c)}
+
+/* ── ⑩ 跑馬燈（最新加入） ── */
+.mq{position:relative;overflow:hidden;border-radius:14px;border:1px solid var(--line);background:var(--s1);padding:10px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.mq-t{display:flex;width:max-content;gap:10px;animation:mq var(--dur,60s) linear infinite}
+.mq:hover .mq-t,.mq:focus-within .mq-t,.mq.hold .mq-t{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+.mq a{flex:none;display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;background:var(--s2);border:1px solid var(--line);text-decoration:none;font-size:20px;white-space:nowrap}
+.mq a em{font-style:normal;color:var(--gold2);font-weight:700}
+
+/* ── 反向推理說明、完整清單 ── */
+details.logic{border:1px solid var(--line);border-radius:var(--r);background:var(--s1);padding:4px 18px}
+details.logic summary{cursor:pointer;font-size:22px;font-weight:900;padding:12px 0;color:var(--gold2)}
+details.logic h3{font-size:21px;margin:14px 0 4px;color:var(--gold)}
+details.logic p,details.logic li{color:var(--tx);font-size:20px}
+details.logic ul{padding-left:1.2em;margin-bottom:12px}
+.hubs{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:760px){.hubs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.hubs a{display:block;padding:14px 16px;border-radius:14px;background:var(--s1);border:1px solid var(--line);text-decoration:none}
+.hubs a b{display:block;font-size:21px;color:var(--gold2)}
+.hubs a span{color:var(--mu)}
+
+/* ── 系列頁 ── */
+.sv-head{position:relative}
+.sv-cover{position:relative;aspect-ratio:16/9;max-height:360px;width:100%;overflow:hidden;background:var(--pc)}
+.sv-cover img{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}
+.sv-cover img.ld{opacity:1}
+.sv-cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(11,11,12,.95) 100%)}
+.sv-tx{position:relative;margin-top:-86px;z-index:2}
+.sv-tx h1{font-size:34px;font-weight:900;line-height:1.2;color:var(--c);text-shadow:0 2px 14px rgba(0,0,0,.8)}
+.sv-tx p{color:var(--tx);font-size:20px}
+.back{display:inline-flex;align-items:center;gap:6px;margin:14px 0 4px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--s1);color:var(--tx);text-decoration:none;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.chips a{padding:6px 14px;border-radius:999px;background:var(--s2);border:1px solid var(--line);text-decoration:none;font-size:20px}
+.grp{padding:26px 0 0;scroll-margin-top:80px}
+.grp h2{font-size:24px;font-weight:900;color:var(--c);margin-bottom:10px;display:flex;gap:10px;align-items:baseline}
+.grp h2 small{font-size:20px;color:var(--mu);font-weight:500}
+.list{display:grid;grid-template-columns:1fr;gap:8px}
+@media(min-width:760px){.list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1100px){.list{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.it{display:flex;flex-direction:column;gap:2px;padding:12px 16px;border-radius:14px;background:var(--s1);border:1px solid var(--line);text-decoration:none;transition:border-color .15s,transform .15s;min-width:0}
+.it:hover,.it:focus-visible{border-color:var(--c,var(--gold));transform:translateY(-1px)}
+.it .n{font-weight:700;font-size:21px;line-height:1.4;overflow-wrap:anywhere}
+.it .d{font-size:20px;color:var(--mu);overflow-wrap:anywhere}
+.tag{display:inline-block;margin-left:6px;padding:0 10px;border-radius:999px;font-size:20px;font-weight:700;vertical-align:2px;background:var(--c,var(--gold));color:#111}
+.tools-big .it{background:rgba(232,193,112,.1);border-color:rgba(232,193,112,.55)}
+details.more{margin-top:22px;border:1px dashed var(--line);border-radius:14px;padding:4px 14px 12px}
+details.more summary{cursor:pointer;font-weight:700;padding:10px 0;color:var(--mu)}
+/* 里程碑時間軸 */
+.tl{position:relative;padding-left:26px}
+.tl::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:3px;border-radius:2px;background:linear-gradient(var(--c),rgba(242,184,102,.15))}
+.tl .it{position:relative;margin-bottom:10px}
+.tl .it::before{content:"";position:absolute;left:-24px;top:18px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:3px solid var(--c)}
+.tl .dt{font-size:20px;color:var(--c);font-weight:700}
+
+/* ── 搜尋結果 ── */
+#results .rh{padding:22px 0 8px;font-size:22px;font-weight:900}
+#results .rh small{font-size:20px;color:var(--mu);font-weight:500}
+#results h3{font-size:21px;margin:18px 0 8px}
+.empty{padding:30px 0;color:var(--mu)}
+
+/* ── ⑫ 簾幕轉場 ── */
+#curtain{position:fixed;inset:0;z-index:90;background:linear-gradient(160deg,var(--cc,#e8c170),#3a2a10 70%);transform:translateY(100%);pointer-events:none}
+#curtain.cover{transition:transform .32s cubic-bezier(.7,0,.3,1);transform:translateY(0)}
+#curtain.leave{transition:transform .38s cubic-bezier(.7,0,.3,1);transform:translateY(-100%)}
+
+/* ── ④ 亮點＋雷射說明卡 ── */
+#tour{position:fixed;inset:0;z-index:95;display:none}
+#tour.on{display:block}
+#tour .dim{position:absolute;inset:0;background:rgba(0,0,0,.55)}
+#tour svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#tour .dot{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:var(--gold2);box-shadow:0 0 0 0 rgba(246,220,156,.8);animation:pulse 1.4s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 22px rgba(246,220,156,0)}100%{box-shadow:0 0 0 0 rgba(246,220,156,0)}}
+#tour .ring{position:absolute;border:3px solid var(--gold2);border-radius:16px;box-shadow:0 0 24px rgba(246,220,156,.6)}
+#tour .card{position:absolute;left:16px;right:16px;bottom:18px;max-width:520px;margin:0 auto;background:#17140f;border:2px solid var(--gold2);border-radius:18px;padding:16px 18px;box-shadow:0 10px 40px rgba(0,0,0,.6)}
+#tour .card b{display:block;font-size:22px;color:var(--gold2);margin-bottom:4px}
+#tour .card .row{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:10px}
+#tour .card button{padding:8px 18px;border-radius:999px;border:0;background:var(--gold2);color:#111;font-weight:900}
+#tour .card .skip{background:transparent;color:var(--mu);border:1px solid var(--line)}
+
+footer{margin-top:44px;border-top:1px solid var(--line);padding:22px 0 40px;color:var(--mu)}
+footer a{color:var(--gold2)}
+footer p{font-size:20px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.rl>span{transform:none;opacity:1}.mq{overflow-x:auto}.hero-frame{transform:none!important;border-radius:0!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#" id="home-link" aria-label="回到大樹入口首頁">🌳<i>大樹入口</i></a>
+    <div class="sbox"><input id="q" type="search" placeholder="搜尋全部作品…" aria-label="搜尋全部作品（名稱、網址都可以）" autocomplete="off" enterkeyhint="search"><button type="button" id="qx" aria-label="清除搜尋" hidden>✕</button></div>
+    <button type="button" class="help" id="help" aria-label="怎麼用（說明導覽）">?</button>
+  </div>
+</header>
+
+<main id="home">
+  <section class="hero" aria-label="大樹入口">
+    <div class="hero-frame" id="heroFrame">
+      <img src="images/hero.webp" width="1536" height="864" alt="清晨山丘上一棵發著金光的大榕樹，好幾條小路從四面八方匯向它" fetchpriority="high">
+      <canvas id="pt" aria-hidden="true"></canvas>
+      <div class="vf" aria-hidden="true"><b></b><b></b><b></b><b></b></div>
+      <div class="flash" aria-hidden="true"></div>
+      <div class="hero-txt">
+        <h1><span class="rl"><span>一個入口，</span></span><span class="rl"><span>找到所有作品</span></span></h1>
+        <p class="stats"><span><span class="odo" id="odoAll" aria-hidden="true"></span><span class="sr" id="odoAllSr"></span> 件作品</span><span>6 大系列</span><span>常用依近 75 天自動排序</span></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="sec" id="hotSec" aria-labelledby="hotH">
+      <h2 id="hotH" class="rv">🔥 最常用</h2>
+      <p class="hint rv">依您近 75 天開過幾天＋點擊次數自動排序，越用越準</p>
+      <div class="hot" id="hot"></div>
+    </section>
+
+    <section class="sec" id="tileSec" aria-labelledby="tileH">
+      <h2 id="tileH" class="rv">六大系列 <small>點進去，分好類的都在裡面</small></h2>
+      <div class="tiles" id="tiles" style="margin-top:12px"></div>
+    </section>
+
+    <section class="sec" aria-labelledby="newH">
+      <h2 id="newH" class="rv">🆕 最新加入 <small>新上架的作品會自動出現</small></h2>
+      <div class="mq" id="mq" style="margin-top:12px"><div class="mq-t" id="mqT"></div></div>
+    </section>
+
+    <section class="sec" aria-label="這個入口是怎麼分的">
+      <details class="logic" id="logic">
+        <summary>📐 這個入口是怎麼分的（反向推理結果）</summary>
+        <h3>我盤點了什麼</h3>
+        <p>大樹作品集 19 個分類 274 項、my-tools 5 類 45 項、作品分類表 9 類 260 件、Claude 報告 37 份，去掉重複共 <b id="lgAll">366</b> 件；再加上您 Chrome 近 75 天的開啟紀錄（只算您自己的網站）和每一次點擊。</p>
+        <h3>找到的脈絡：原本同時用了三把尺</h3>
+        <ul>
+          <li><b>哪個計劃</b>：BNI、榮樹下、佩佩老師、團隊計劃</li>
+          <li><b>拿來做什麼</b>：後台、工具、活動專用</li>
+          <li><b>什麼時候做的</b>：最新作品、近期活動、已完成、Netlify 歷史</li>
+        </ul>
+        <p>同一個作品常同時符合兩三把尺（例如「BNI 的後台」），所以每次都要想「它放在哪」。作品集是您最常開的一頁（75 天裡有 29 天打開），但真正常點的大約只有 40 頁，不到全部的一成。</p>
+        <h3>新的規則：只用一把尺</h3>
+        <ul>
+          <li>大分類只看<b>「哪個系列」</b>——就是您指定的六大系列，漫畫跟團隊計劃放在一起（虛線框＝同一脈絡）。</li>
+          <li>系列裡再分<b>「每天用／後台／作品與報告」</b>；「新、常用、封存」改成標籤，不再當分類。</li>
+          <li>最常用的自動排最前面；找不到就直接打字，一次搜全部作品。</li>
+        </ul>
+        <h3>會自己長大</h3>
+        <p>新上架的作品會自動出現在「最新加入」和搜尋；名字裡有 BNI、榮樹下、漫畫、賈維斯這類字的，會自動歸進對應系列的「其他相關」。您在這頁點的每一下也會記下來，排行越用越準。</p>
+      </details>
+    </section>
+
+    <section class="sec" aria-labelledby="hubH">
+      <h2 id="hubH" class="rv">完整清單 <small>要排版、改名、看全部時用</small></h2>
+      <div class="hubs" id="hubs" style="margin-top:12px"></div>
+    </section>
+  </div>
+</main>
+
+<main id="view" hidden></main>
+<section id="results" class="wrap" hidden aria-live="polite"></section>
+
+<footer>
+  <div class="wrap">
+    <p>友善連結：<a href="https://www.tava-ai.com/" target="_blank" rel="noopener">TAVA AI</a>｜<a href="https://event.bymyway.com/curated/rongtree/" target="_blank" rel="noopener">榮樹下</a>｜<a href="https://event.bymyway.com/curated/skyteam/" target="_blank" rel="noopener">顧問師天團・人才軍火庫</a></p>
+    <p id="built" style="margin-top:6px"></p>
+  </div>
+</footer>
+
+<div id="curtain" aria-hidden="true"></div>
+<div id="tour" role="dialog" aria-modal="true" aria-label="大樹入口怎麼用">
+  <div class="dim"></div><svg aria-hidden="true"><line id="laser" stroke="#f6dc9c" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 7"/></svg>
+  <div class="ring" id="tRing"></div><div class="dot" id="tDot"></div>
+  <div class="card"><b id="tT"></b><p id="tP"></p><div class="row"><button type="button" class="skip" id="tSkip">略過</button><span id="tN" style="color:var(--mu)"></span><button type="button" id="tNext">下一步</button></div></div>
+</div>
+
+<script src="data.js"></script>
+<script>
+(function(){
+"use strict";
+var G=window.GO, API="/api/coach888/", P="go::";
+var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+var RM=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+var SER={};G.series.forEach(function(s){SER[s.id]=s});
+var PH={team:"#3a2a12",rongtree:"#1f3a26",bni:"#3a1a1a",comic:"#3a2630",jarvis:"#16283a",milestone:"#3a2a14"};
+function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function norm(u){u=String(u).trim().replace(/^https?:\/\//,"").split("#")[0];var i=u.indexOf("/"),h=i<0?u:u.slice(0,i),r=i<0?"":u.slice(i+1);return (h+"/"+r.split("?")[0]).replace(/\/+$/,"").toLowerCase()}
+function score(it){return (it.h||0)*2+(it.c||0)}
+function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+
+/* ── 點擊計次（跟作品集、分類表同一個計數器，前綴 go::） ── */
+function track(u){try{var b=JSON.stringify({url:P+u});if(navigator.sendBeacon)navigator.sendBeacon(API+"click",new Blob([b],{type:"application/json"}));else fetch(API+"click",{method:"POST",headers:{"Content-Type":"application/json"},body:b,keepalive:true})}catch(e){}}
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-u]");if(a)track(a.getAttribute("data-u"))},true);
+
+/* ── 單一項目 ── */
+function itemHTML(it,opt){
+  opt=opt||{};var s=SER[it.s],c=s?s.color:"#e8c170";
+  var meta=[];if(it.d)meta.push(esc(it.d));if(opt.date&&it.t)meta.unshift('<span class="dt">'+esc(it.t)+'</span>');
+  if(it.h)meta.push("近 75 天開過 "+it.h+" 天");else if(it.c)meta.push("點過 "+it.c+" 次");
+  if(opt.where)meta.push(s?s.short:esc(it.f||"其他作品"));
+  return '<a class="it" style="--c:'+c+'" href="'+esc(it.u)+'" target="_blank" rel="noopener" data-u="'+esc(it.u)+'"><span class="n">'+esc(it.n)+(it.nw?'<span class="tag">新</span>':"")+'</span>'+(meta.length?'<span class="d">'+meta.join("　")+"</span>":"")+"</a>";
+}
+
+/* ── 最常用 ── */
+function renderHot(){
+  var seen={},list=G.items.filter(function(it){return it.s&&score(it)>0}).sort(function(a,b){return score(b)-score(a)}).filter(function(it){var k=norm(it.u);if(seen[k])return false;seen[k]=1;return true}).slice(0,8);
+  $("#hot").innerHTML=list.map(function(it,i){var s=SER[it.s];
+    var m=it.h?("開過 "+it.h+" 天"):("點過 "+it.c+" 次");
+    return '<a class="hb" style="--c:'+s.color+'" href="'+esc(it.u)+'" target="_blank" rel="noopener" data-u="'+esc(it.u)+'"><span class="rk">'+(i+1)+'</span><span class="n">'+esc(it.n)+'</span><span class="m">'+m+'・'+esc(s.short)+"</span></a>"}).join("");
+}
+
+/* ── 六大系列卡 ── */
+function count(s){var n=s.more.length;s.groups.forEach(function(g){n+=g.i.length});return n}
+function renderTiles(){
+  var order=["team","comic","rongtree","bni","jarvis","milestone"];
+  $("#tiles").innerHTML=order.map(function(id){var s=SER[id],big=id==="team",fam=!!s.family;
+    var tools="";if(big){var g=s.groups[0];tools='<div class="tools3">'+g.i.map(function(i){var it=G.items[i];return '<a href="'+esc(it.u)+'" target="_blank" rel="noopener" data-u="'+esc(it.u)+'">'+(["🧩","🎨","✨"][g.i.indexOf(i)]||"•")+" "+esc(it.n)+"</a>"}).join("")+"</div>"}
+    return '<div class="tile'+(big?" big":"")+(fam?" fam":"")+' rv" style="--c:'+s.color+';--pc:'+PH[id]+'">'+
+      (fam?'<span class="ribbon">與團隊計劃同一脈絡</span>':"")+
+      '<a class="ph" href="#s='+id+'" aria-label="打開「'+esc(s.name)+'」"><img src="'+s.img+'" width="1000" height="563" loading="'+(big?"eager":"lazy")+'" alt=""></a>'+
+      '<div class="tb"><a href="#s='+id+'" style="text-decoration:none"><span class="tt">'+esc(s.name)+'</span></a><span class="tg">'+esc(s.tag)+'</span>'+tools+
+      '<a class="open" href="#s='+id+'">打開・'+count(s)+" 項 →</a></div></div>"}).join("");
+  imgFade($("#tiles"));
+}
+function imgFade(root){$$("img",root).forEach(function(im){if(im.complete&&im.naturalWidth)im.classList.add("ld");else im.addEventListener("load",function(){im.classList.add("ld")},{once:true})})}
+
+/* ── 最新加入（⑩ 跑馬燈） ── */
+function renderMarquee(ids){
+  var list=ids.map(function(i){return G.items[i]}).filter(Boolean);if(!list.length)return;
+  var one=list.map(function(it){return '<a href="'+esc(it.u)+'" target="_blank" rel="noopener" data-u="'+esc(it.u)+'"><em>新</em>'+esc(it.n.length>26?it.n.slice(0,26)+"…":it.n)+"</a>"}).join("");
+  var t=$("#mqT");t.innerHTML=one+one.replace(/<a /g,'<a tabindex="-1" aria-hidden="true" ');t.style.setProperty("--dur",Math.max(40,list.length*7)+"s");
+}
+var mq=$("#mq"),mqTimer;mq.addEventListener("touchstart",function(){mq.classList.add("hold");clearTimeout(mqTimer);mqTimer=setTimeout(function(){mq.classList.remove("hold")},4000)},{passive:true});
+
+/* ── 系列頁 ── */
+var SORT={daily:1,core:1,admin:1,kit:1,public:1,teach:1,event:1,console:1};
+function renderSeries(id){
+  var s=SER[id];if(!s)return false;
+  var chips=s.groups.map(function(g,gi){return '<a href="#g-'+id+"-"+gi+'">'+esc(g.t)+"</a>"}).join("")+(s.more.length?'<a href="#g-'+id+'-more">其他相關</a>':"");
+  var h='<div class="sv-head" style="--c:'+s.color+';--pc:'+PH[id]+'"><div class="sv-cover"><img src="'+s.img+'" width="1000" height="563" alt=""></div>'+
+    '<div class="wrap sv-tx"><h1>'+esc(s.name)+"</h1><p>"+esc(s.tag)+'</p><a class="back" href="#">← 回入口</a><div class="chips">'+chips+"</div></div></div><div class=\"wrap\" style=\"--c:"+s.color+'">';
+  s.groups.forEach(function(g,gi){
+    var its=g.i.map(function(i){return G.items[i]});
+    if(SORT[g.k])its=its.map(function(it,k){return [it,k]}).sort(function(a,b){return score(b[0])-score(a[0])||a[1]-b[1]}).map(function(x){return x[0]});
+    var tl=g.k==="timeline",dated=tl||g.k==="review"||g.k==="infra";
+    h+='<section class="grp" id="g-'+id+"-"+gi+'"><h2>'+esc(g.t)+" <small>"+its.length+" 項</small></h2>"+
+      '<div class="'+(tl?"tl":"list")+(g.k==="tools"?" tools-big":"")+'">'+its.map(function(it){return itemHTML(it,{date:dated})}).join("")+"</div></section>";
+  });
+  if(s.more.length){h+='<details class="more" id="g-'+id+'-more"><summary>其他相關作品（依名稱自動歸類）'+s.more.length+" 項</summary><div class=\"list\">"+s.more.map(function(i){return itemHTML(G.items[i])}).join("")+"</div></details>"}
+  h+='<p style="margin-top:28px"><a class="back" href="#">← 回入口</a></p></div>';
+  var v=$("#view");v.innerHTML=h;imgFade(v);document.title=s.short+"｜大樹入口";return true;
+}
+
+/* ── 路由＋⑫ 簾幕轉場 ── */
+var curtain=$("#curtain"),busy=false;
+function route(anim){
+  var m=location.hash.match(/^#s=([a-z]+)/),id=m&&SER[m[1]]?m[1]:null;
+  var swap=function(){
+    if(id){renderSeries(id);$("#home").hidden=true;$("#view").hidden=false}else{$("#view").hidden=true;$("#home").hidden=false;document.title="大樹入口"}
+    clearSearch(true);window.scrollTo(0,0);
+  };
+  if(!anim||RM||busy){swap();return}
+  busy=true;curtain.style.setProperty("--cc",id?SER[id].color:"#e8c170");curtain.className="cover";
+  setTimeout(function(){swap();curtain.className="leave";setTimeout(function(){curtain.className="";busy=false},400)},330);
+}
+window.addEventListener("hashchange",function(){if(/^#g-/.test(location.hash))return;route(true)});
+$("#home-link").addEventListener("click",function(e){if(!location.hash){e.preventDefault();clearSearch();window.scrollTo(0,0)}});
+
+/* ── 搜尋全部作品 ── */
+var q=$("#q"),qx=$("#qx"),res=$("#results");
+function clearSearch(silent){q.value="";qx.hidden=true;res.hidden=true;res.innerHTML="";var inView=/^#s=/.test(location.hash);$("#home").hidden=inView;$("#view").hidden=!inView;if(!silent)q.blur()}
+function doSearch(){
+  var v=q.value.trim().toLowerCase().replace(/\s+/g," ");qx.hidden=!v;
+  if(!v){clearSearch(true);return}
+  var words=v.split(" "),seen={},hits=[];
+  G.items.forEach(function(it){var k=norm(it.u);if(seen[k])return;var s=SER[it.s];var hay=(it.n+" "+(it.d||"")+" "+(it.f||"")+" "+it.u+" "+(s?s.name+" "+s.short:"")).toLowerCase();
+    if(words.every(function(w){return hay.indexOf(w)>=0})){seen[k]=1;hits.push(it)}});
+  hits.sort(function(a,b){return (b.n.toLowerCase().indexOf(words[0])===0)-(a.n.toLowerCase().indexOf(words[0])===0)||score(b)-score(a)});
+  var by={},orderK=["team","comic","rongtree","bni","jarvis","milestone",""];hits.forEach(function(it){(by[it.s]=by[it.s]||[]).push(it)});
+  var h='<p class="rh">找到 '+hits.length+' 項 <small>（搜尋「'+esc(q.value.trim())+'」）</small></p>';
+  if(!hits.length)h+='<p class="empty">沒有找到。換個關鍵字試試，例如人名的其中一個字、「後台」、「BNI」。</p>';
+  orderK.forEach(function(k){var a=by[k];if(!a)return;var s=SER[k];
+    h+='<h3 style="color:'+(s?s.color:"var(--mu)")+'">'+(s?esc(s.name):"其他作品")+" · "+a.length+'</h3><div class="list">'+a.slice(0,60).map(function(it){return itemHTML(it,{where:!s})}).join("")+"</div>"});
+  res.innerHTML=h;res.hidden=false;$("#home").hidden=true;$("#view").hidden=true;
+}
+q.addEventListener("input",doSearch);q.addEventListener("keydown",function(e){if(e.key==="Escape")clearSearch()});
+qx.addEventListener("click",function(){clearSearch();q.focus()});
+
+/* ── ⑪ 區塊升起 ── */
+var io=("IntersectionObserver" in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{rootMargin:"0px 0px -8% 0px"}):null;
+function watchRv(){$$(".rv:not(.in)").forEach(function(el){if(io)io.observe(el);else el.classList.add("in")})}
+
+/* ── ⑧ 捲動縮框 ── */
+var hf=$("#heroFrame"),tick=false;
+window.addEventListener("scroll",function(){if(tick||RM)return;tick=true;requestAnimationFrame(function(){var p=Math.min(1,Math.max(0,window.scrollY/220));hf.style.setProperty("--p",p.toFixed(3));tick=false})},{passive:true});
+
+/* ── ⑦ 粒子波浪（只在看得到時動） ── */
+(function(){var cv=$("#pt");if(!cv.getContext)return;var cx=cv.getContext("2d"),W,Hh,dots=[],t=0,vis=true,raf;
+  function size(){var r=cv.getBoundingClientRect(),d=Math.min(2,window.devicePixelRatio||1);W=r.width;Hh=r.height;cv.width=W*d;cv.height=Hh*d;cx.setTransform(d,0,0,d,0,0);dots=[];var cols=Math.round(W/12),rows=7;for(var i=0;i<cols;i++)for(var j=0;j<rows;j++)dots.push([i/(cols-1),j/(rows-1)])}
+  function draw(){cx.clearRect(0,0,W,Hh);for(var k=0;k<dots.length;k++){var x=dots[k][0],y=dots[k][1];var yy=Hh*(.25+y*.7)+Math.sin(x*7+t+y*2)*10*(1-y*.5);var a=.12+.5*(1-y)*(.5+.5*Math.sin(x*5-t*1.3));cx.fillStyle="rgba(246,220,156,"+a.toFixed(3)+")";cx.fillRect(x*W,yy,1.6+y*.6,1.6+y*.6)}}
+  function loop(){t+=.018;draw();if(vis&&!document.hidden)raf=requestAnimationFrame(loop)}
+  size();draw();if(RM)return;
+  window.addEventListener("resize",function(){size();draw()});
+  if("IntersectionObserver" in window)new IntersectionObserver(function(es){vis=es[0].isIntersecting;cancelAnimationFrame(raf);if(vis)loop()}).observe(cv);
+  document.addEventListener("visibilitychange",function(){cancelAnimationFrame(raf);if(!document.hidden&&vis)loop()});
+  loop();
+})();
+
+/* ── ⑨ 滾輪數字 ── */
+function odo(el,n){var s=String(n);el.innerHTML=s.split("").map(function(){var b="";for(var d=0;d<10;d++)b+="<b>"+d+"</b>";return "<span><i>"+b+"</i></span>"}).join("");
+  var cols=$$("span i",el);requestAnimationFrame(function(){requestAnimationFrame(function(){cols.forEach(function(c,i){c.style.transitionDelay=(i*.12)+"s";c.style.transform="translateY(-"+(+s[i]*1.25)+"em)"})})});}
+
+/* ── ⑬ 取景器開場（一天一次）＋⑪ 標題升起 ── */
+function intro(){
+  var hero=$(".hero"),today=new Date().toISOString().slice(0,10),first=lsGet("go_intro")!==today&&!RM;
+  var total=uniqCount();$("#odoAllSr").textContent=total;$("#lgAll").textContent=total;
+  if(!first){hero.classList.add("up");odo($("#odoAll"),total);return}
+  lsSet("go_intro",today);hero.classList.add("intro");
+  setTimeout(function(){hero.classList.add("focus")},120);
+  setTimeout(function(){hero.classList.remove("intro")},620);
+  setTimeout(function(){hero.classList.add("shoot")},700);
+  setTimeout(function(){hero.classList.remove("focus","shoot");$(".vf").style.opacity=0;hero.classList.add("up");odo($("#odoAll"),total)},950);
+}
+function uniqCount(){var s={};G.items.forEach(function(it){s[norm(it.u)]=1});return Object.keys(s).length}
+
+/* ── ④ 亮點＋雷射說明卡（第一次來才出現；右上角「?」可再看） ── */
+var steps=[["#q","找不到？直接打字","打作品名稱的任何一個字，一次搜尋全部作品——連人名、網址都找得到。"],["#hotSec","最常用，自動排序","依您近 75 天開過幾天、點過幾次排出前 8 名。您在這頁點越多，排得越準。"],["#tiles","六大系列","點任何一張卡，裡面依「每天用／後台／作品與報告」分好了。虛線框的漫畫，跟團隊計劃是同一脈絡。"]],si=0;
+var tour=$("#tour");
+function showStep(){var st=steps[si],el=$(st[0]);if(!el){endTour();return}
+  el.scrollIntoView({block:"center",behavior:RM?"auto":"smooth"});
+  setTimeout(function(){var r=el.getBoundingClientRect(),ring=$("#tRing"),dot=$("#tDot"),card=$("#tour .card");
+    ring.style.cssText="left:"+(r.left-6)+"px;top:"+(r.top-6)+"px;width:"+(r.width+12)+"px;height:"+(Math.min(r.height,window.innerHeight*.5)+12)+"px";
+    var dx=r.left+Math.min(28,r.width/2),dy=r.top+Math.min(28,r.height/2);dot.style.left=dx+"px";dot.style.top=dy+"px";
+    $("#tT").textContent=st[1];$("#tP").textContent=st[2];$("#tN").textContent=(si+1)+" / "+steps.length;$("#tNext").textContent=si===steps.length-1?"知道了":"下一步";
+    var cr=card.getBoundingClientRect(),L=$("#laser");L.setAttribute("x1",dx);L.setAttribute("y1",dy);L.setAttribute("x2",cr.left+cr.width/2);L.setAttribute("y2",cr.top);
+  },RM?0:420);
+}
+function startTour(){si=0;tour.classList.add("on");showStep();$("#tNext").focus()}
+function endTour(){tour.classList.remove("on");lsSet("go_tour","1")}
+$("#tNext").addEventListener("click",function(){si++;if(si>=steps.length)endTour();else showStep()});
+$("#tSkip").addEventListener("click",endTour);
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&tour.classList.contains("on"))endTour()});
+$("#help").addEventListener("click",function(){if(location.hash){location.hash="";setTimeout(startTour,500)}else startTour()});
+
+/* ── 即時資料：點擊次數＋新上架作品（抓不到就用打包時的資料，不影響使用） ── */
+function getJSON(u){return fetch(u,{cache:"no-store"}).then(function(r){if(!r.ok)throw r.status;return r.json()})}
+function liveClicks(){
+  return Promise.all(["","worksmap::","go::"].map(function(p){return getJSON(API+"click-counts"+(p?"?prefix="+encodeURIComponent(p):"")).then(function(c){return [p,c]}).catch(function(){return [p,null]})})).then(function(rs){
+    if(!rs[0][1])return;var cn={};
+    rs.forEach(function(r){var p=r[0],c=r[1];if(!c)return;Object.keys(c).forEach(function(k){var u=p?k.slice(p.length):k;var n=norm(u);cn[n]=(cn[n]||0)+(+c[k]||0)})});
+    G.items.forEach(function(it){var v=cn[norm(it.u)];if(v!=null)it.c=v});renderHot();
+  });
+}
+function liveState(){
+  return getJSON(API+"state").then(function(st){
+    var J=function(k){var v=st[k];try{return typeof v==="string"?JSON.parse(v):(v||{})}catch(e){return {}}};
+    var lay=J("coach888_layout"),names=J("coach888_names"),items=J("coach888_items"),known={};
+    G.items.forEach(function(it,i){known[norm(it.u)]=i});
+    var auto=G.auto.map(function(a){return [a[0],new RegExp(a[1])]}),added=0;
+    Object.keys(lay).forEach(function(sec){if(sec==="recentlydeleted")return;(lay[sec]||[]).forEach(function(u){var k=norm(u);if(known[k]!=null)return;
+      var n=names[u]||(items[u]&&items[u].name)||u.replace(/^https?:\/\//,"");var hit=null;for(var a=0;a<auto.length;a++){if(auto[a][1].test(n+" "+u)){hit=auto[a][0];break}}
+      G.items.push({n:n,u:u,d:"",s:hit||"",g:"more",h:0,c:0,f:"大樹作品集",nw:1});known[k]=G.items.length-1;if(hit)SER[hit].more.unshift(G.items.length-1);added++})});
+    var nl=(lay.zuixinzuopin||[]).slice(0,14).map(function(u){return known[norm(u)]}).filter(function(i){return i!=null});
+    if(nl.length)renderMarquee(nl);
+    if(added){var t=uniqCount();$("#odoAllSr").textContent=t;$("#lgAll").textContent=t;if(!$("#tiles").hidden)renderTiles();watchRv();if(/^#s=/.test(location.hash))renderSeries(location.hash.slice(3))}
+  }).catch(function(){});
+}
+
+/* ── 開始 ── */
+$("#hubs").innerHTML=G.hubs.map(function(h){return '<a href="'+esc(h.u)+'" target="_blank" rel="noopener" data-u="'+esc(h.u)+'"><b>'+esc(h.n)+"</b><span>"+esc(h.d)+"</span></a>"}).join("");
+$("#built").textContent="分類資料整理於 "+G.built+"；點擊排行與最新作品每次打開即時更新。";
+renderHot();renderTiles();renderMarquee(G.newest);route(false);watchRv();intro();
+liveClicks();liveState();
+if(!lsGet("go_tour")&&!navigator.webdriver&&!location.hash)setTimeout(startTour,RM?300:1500);
+})();
+</script>
+</body>
+</html>
