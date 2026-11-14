@@ -215,6 +215,12 @@ footer p{font-size:20px}
   </section>
 
   <div class="wrap">
+    <section class="sec" id="freshSec" aria-labelledby="freshH" hidden>
+      <h2 id="freshH" class="rv">🆕 最近 7 天加入的新作品</h2>
+      <p class="hint rv">新做好的活動／行銷網頁會自動出現在這裡，滿 7 天自動移走</p>
+      <div class="hot" id="fresh"></div>
+    </section>
+
     <section class="sec" id="hotSec" aria-labelledby="hotH">
       <h2 id="hotH" class="rv">🔥 最常用</h2>
       <p class="hint rv">前 10 個是您指定的常用順序；後面再依兩台電腦近 75 天開過幾天自動補上</p>
@@ -304,6 +310,15 @@ function itemHTML(it,opt){
   if(it.h)meta.push("近 75 天開過 "+it.h+" 天");else if(it.c)meta.push("點過 "+it.c+" 次");
   if(opt.where)meta.push(s?s.short:esc(it.f||"其他作品"));
   return '<a class="it" style="--c:'+c+'" href="'+esc(it.u)+'" target="_blank" rel="noopener" data-u="'+esc(it.u)+'"><span class="n">'+esc(it.n)+(it.nw?'<span class="tag">新</span>':"")+'</span>'+(meta.length?'<span class="d">'+meta.join("　")+"</span>":"")+"</a>";
+}
+
+/* ── 最近 7 天加入的新作品 ── */
+function renderFresh(){
+  var now=Date.now(),list=(G.fresh||[]).filter(function(f){var t=Date.parse(f.d+"T00:00:00+08:00");return t&&now-t<7*864e5&&now-t>-864e5});
+  var sec=$("#freshSec");if(!list.length){sec.hidden=true;return}
+  sec.hidden=false;
+  $("#fresh").innerHTML=list.map(function(f){
+    return '<a class="hb pin" style="--c:#c8e07a" href="'+esc(f.u)+'" target="_blank" rel="noopener" data-u="'+esc(f.u)+'"><span class="rk">新</span><span class="n">'+esc(f.n)+'</span><span class="m">'+esc(f.d.slice(5).replace("-","/"))+" 加入"+(f.w?"・"+esc(f.w):"")+"</span></a>"}).join("");
 }
 
 /* ── 最常用 ── */
@@ -477,7 +492,7 @@ function liveState(){
 /* ── 開始 ── */
 $("#hubs").innerHTML=G.hubs.map(function(h){return '<a href="'+esc(h.u)+'" target="_blank" rel="noopener" data-u="'+esc(h.u)+'"><b>'+esc(h.n)+"</b><span>"+esc(h.d)+"</span></a>"}).join("");
 $("#built").textContent="分類資料整理於 "+G.built+"；點擊排行與最新作品每次打開即時更新。";
-renderHot();renderTiles();renderMarquee(G.newest);route(false);watchRv();intro();
+renderFresh();renderHot();renderTiles();renderMarquee(G.newest);route(false);watchRv();intro();
 liveClicks();liveState();
 if(!lsGet("go_tour")&&!navigator.webdriver&&!location.hash)setTimeout(startTour,RM?300:1500);
 })();
