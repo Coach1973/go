@@ -187,6 +187,26 @@ details.more summary{cursor:pointer;font-weight:700;padding:10px 0;color:var(--m
 #tour .card button{padding:8px 18px;border-radius:999px;border:0;background:var(--gold2);color:#111;font-weight:900}
 #tour .card .skip{background:transparent;color:var(--mu);border:1px solid var(--line)}
 
+
+/* ── 懷舊模式（整理）── */
+.mode{height:46px;border-radius:23px;border:1px solid var(--line);background:var(--s1);color:var(--gold2);font-family:inherit;font-size:18px;font-weight:700;padding:0 16px;cursor:pointer;white-space:nowrap;flex:none}
+.mode:hover,.mode:focus-visible{border-color:var(--gold2)}
+.mode.on{background:var(--gold2);color:#111}
+#legacy{padding:18px 0 80px}
+#legacy .bar{position:sticky;top:78px;z-index:40;background:rgba(11,11,12,.96);border:1px solid var(--line);border-radius:16px;padding:12px;margin:0 0 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#legacy .bar button,#legacy .bar select{height:44px;border-radius:12px;border:1px solid var(--line);background:var(--s2);color:var(--tx);font-family:inherit;font-size:18px;padding:0 14px;cursor:pointer}
+#legacy .bar button:disabled,#legacy .bar select:disabled{opacity:.4;cursor:not-allowed}
+#legacy .bar button.tab.on{background:var(--gold2);color:#111;font-weight:900}
+#legacy .bar .sel{color:var(--gold2);font-size:19px;font-weight:700;margin-left:auto}
+#legacy details.lg{border:1px solid var(--line);border-radius:14px;padding:4px 14px 8px;margin:0 0 12px;background:var(--s1)}
+#legacy details.lg>summary{cursor:pointer;font-weight:900;font-size:22px;padding:10px 0;color:var(--gold2)}
+#legacy .lr{display:flex;align-items:center;gap:12px;padding:8px 4px;border-top:1px solid rgba(232,193,112,.12)}
+#legacy .lr input{width:26px;height:26px;flex:none;accent-color:#e8c170}
+#legacy .lr a{flex:1;min-width:0;color:var(--tx);text-decoration:none;font-size:20px;line-height:1.4;overflow-wrap:anywhere}
+#legacy .lr a:hover{color:var(--gold2)}
+#legacy .lr .lt{font-size:17px;color:var(--mu);flex:none;text-align:right}
+#legacy .allsel{font-size:17px;color:var(--mu);margin:4px 0 6px}
+#toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:#17140f;border:2px solid var(--gold2);color:var(--gold2);border-radius:14px;padding:12px 20px;font-size:20px;font-weight:700;z-index:99;display:none;max-width:90vw}
 footer{margin-top:44px;border-top:1px solid var(--line);padding:22px 0 40px;color:var(--mu)}
 footer a{color:var(--gold2)}
 footer p{font-size:20px}
@@ -199,6 +219,7 @@ footer p{font-size:20px}
   <div class="wrap">
     <a class="brand" href="#" id="home-link" aria-label="回到大樹入口首頁">🌳<i>大樹入口</i></a>
     <div class="sbox"><input id="q" type="search" placeholder="搜尋全部作品…" aria-label="搜尋全部作品（名稱、網址都可以）" autocomplete="off" enterkeyhint="search"><button type="button" id="qx" aria-label="清除搜尋" hidden>✕</button></div>
+    <button type="button" class="mode" id="modeBtn" aria-pressed="false">切換懷舊模式</button>
     <button type="button" class="help" id="help" aria-label="怎麼用（說明導覽）">?</button>
   </div>
 </header>
@@ -228,6 +249,11 @@ footer p{font-size:20px}
       <h2 id="hotH" class="rv">🔥 最常用</h2>
       <p class="hint rv">前 10 個是您指定的常用順序；後面再依兩台電腦近 75 天開過幾天自動補上</p>
       <div class="hot" id="hot"></div>
+    </section>
+
+    <section class="sec" id="favSec" aria-labelledby="favH" hidden>
+      <h2 id="favH" class="rv">⭐ 我的收藏 <small>在「切換懷舊模式」裡勾選作品就能收藏</small></h2>
+      <div class="list" id="favList" style="margin-top:12px"></div>
     </section>
 
     <section class="sec" id="tileSec" aria-labelledby="tileH">
@@ -276,6 +302,25 @@ footer p{font-size:20px}
 </main>
 
 <main id="view" hidden></main>
+<main id="legacy" hidden><div class="wrap">
+  <h2 style="font-size:26px;margin:6px 0 12px">🗂 懷舊模式：自己勾選整理 <small style="font-size:18px;color:var(--mu);font-weight:400">改的內容會存到雲端，Mac、聯想、宏碁共用</small></h2>
+  <div class="bar" id="lbar">
+    <button type="button" class="tab on" data-tab="all">全部</button>
+    <button type="button" class="tab" data-tab="fav">⭐ 收藏</button>
+    <button type="button" class="tab" data-tab="shelf">📦 備而不用</button>
+    <button type="button" class="tab" data-tab="trash">🗑 垃圾桶</button>
+    <span class="sel" id="lsel">已選 0 項</span>
+    <select id="lcat" aria-label="把選到的作品移到分類" disabled></select>
+    <button type="button" id="lren" disabled>✏️ 更名</button>
+    <button type="button" id="lfav" disabled>⭐ 收藏</button>
+    <button type="button" id="lshelf" disabled>📦 備而不用</button>
+    <button type="button" id="ltrash" disabled>🗑 移到垃圾桶</button>
+    <button type="button" id="lall">全選畫面上的</button>
+    <button type="button" id="lnone">取消選取</button>
+  </div>
+  <div id="lbody"></div>
+</div></main>
+<div id="toast" role="status" aria-live="polite"></div>
 <section id="results" class="wrap" hidden aria-live="polite"></section>
 
 <footer>
@@ -313,7 +358,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 
 /* ── 單一項目 ── */
 function itemHTML(it,opt){
-  opt=opt||{};var s=SER[it.s],c=s?s.color:"#e8c170";
+  opt=opt||{};if(!opt.force&&(it.trash||it.shelf))return "";var s=SER[it.s],c=s?s.color:"#e8c170";
   var meta=[];if(it.d)meta.push(esc(it.d));if(opt.date&&it.t)meta.unshift('<span class="dt">'+esc(it.t)+'</span>');
   if(it.h)meta.push("近 75 天開過 "+it.h+" 天");else if(it.c)meta.push("點過 "+it.c+" 次");
   if(opt.where)meta.push(s?s.short:esc(it.f||"其他作品"));
@@ -321,7 +366,7 @@ function itemHTML(it,opt){
 }
 
 /* ── 最近 7 天加入的新作品 ── */
-function freshGone(){try{return JSON.parse(lsGet("go::fresh-gone")||"[]")}catch(e){return []}}
+function freshGone(){var a=[];try{a=JSON.parse(lsGet("go::fresh-gone")||"[]")}catch(e){}return a.concat(MG.gone||[])}
 function renderFresh(){
   /* 最新 12 個活動／行銷網頁（G.fresh 由新到舊）：新活動進來最舊的自動被擠掉；教練打叉的才手動消失（存在這個瀏覽器） */
   var gone=freshGone(),sec=$("#freshSec");
@@ -332,15 +377,15 @@ function renderFresh(){
     return '<div class="hbw"><a class="hb pin" style="--c:#c8e07a" href="'+esc(f.u)+'" target="_blank" rel="noopener" data-u="'+esc(f.u)+'"><span class="rk">'+(i+1)+'</span><span class="n">'+esc(f.n)+'</span><span class="m">'+(f.d?esc(f.d.slice(5).replace("-","/"))+" 活動日":"活動頁")+'</span></a>'+
       '<button type="button" class="hx" data-u="'+esc(norm(f.u))+'" aria-label="移除「'+esc(f.n)+'」（不用參考了）" title="不用參考了，移除">×</button></div>'}).join("");
   $$("#fresh .hx").forEach(function(b){b.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();
-    var g=freshGone();g.push(b.dataset.u);lsSet("go::fresh-gone",JSON.stringify(g));renderFresh()})});
+    mgPatch({gone_add:[b.dataset.u]})})});
 }
 
 /* ── 最常用 ── */
 function renderHot(){
   /* 教練親口排的常用置頂（G.pin）排最前面，後面再補自動排序的，共 12 格 */
-  var pins=(G.pin||[]).map(function(p){return {it:G.items[p[0]],lb:p[1]}}).filter(function(p){return p.it}),pu={};
+  var pins=(G.pin||[]).map(function(p){return {it:G.items[p[0]],lb:p[1]}}).filter(function(p){return p.it&&!p.it.trash&&!p.it.shelf}),pu={};
   pins.forEach(function(p){pu[p.it.u]=1});
-  var seen={},auto=G.items.filter(function(it){return it.s&&score(it)>0&&!pu[it.u]}).sort(function(a,b){return score(b)-score(a)}).filter(function(it){var k=norm(it.u);if(seen[k])return false;seen[k]=1;return true}).slice(0,Math.max(0,12-pins.length));
+  var seen={},auto=G.items.filter(function(it){return it.s&&score(it)>0&&!pu[it.u]&&!it.trash&&!it.shelf}).sort(function(a,b){return score(b)-score(a)}).filter(function(it){var k=norm(it.u);if(seen[k])return false;seen[k]=1;return true}).slice(0,Math.max(0,12-pins.length));
   var list=pins.concat(auto.map(function(it){return {it:it}}));
   $("#hot").innerHTML=list.map(function(p,i){var it=p.it,s=SER[it.s]||{color:"#e8c170",short:"其他作品"};
     var m=p.lb?esc(p.lb):((it.h?("開過 "+it.h+" 天"):("點過 "+it.c+" 次"))+"・"+esc(s.short));
@@ -348,7 +393,7 @@ function renderHot(){
 }
 
 /* ── 六大系列卡 ── */
-function count(s){var n=s.more.length;s.groups.forEach(function(g){n+=g.i.length});return n}
+function count(s){var n=0,v=function(i){var it=G.items[i];return it&&!it.trash&&!it.shelf};s.more.forEach(function(i){if(v(i))n++});s.groups.forEach(function(g){g.i.forEach(function(i){if(v(i))n++})});return n}
 function renderCats(){
   if(!G.cats)return;var el=$("#cats");if(!el)return;
   el.innerHTML=G.cats.filter(function(c){return c.i.length}).map(function(c){
@@ -414,12 +459,13 @@ $("#home-link").addEventListener("click",function(e){if(!location.hash){e.preven
 
 /* ── 搜尋全部作品 ── */
 var q=$("#q"),qx=$("#qx"),res=$("#results");
-function clearSearch(silent){q.value="";qx.hidden=true;res.hidden=true;res.innerHTML="";var inView=/^#s=/.test(location.hash);$("#home").hidden=inView;$("#view").hidden=!inView;if(!silent)q.blur()}
+function clearSearch(silent){q.value="";qx.hidden=true;res.hidden=true;res.innerHTML="";if(MODE==="legacy"){renderLegacy();return}var inView=/^#s=/.test(location.hash);$("#home").hidden=inView;$("#view").hidden=!inView;if(!silent)q.blur()}
 function doSearch(){
   var v=q.value.trim().toLowerCase().replace(/\s+/g," ");qx.hidden=!v;
+  if(MODE==="legacy"){renderLegacy();return}
   if(!v){clearSearch(true);return}
   var words=v.split(" "),seen={},hits=[];
-  G.items.forEach(function(it){var k=norm(it.u);if(seen[k])return;var s=SER[it.s];var hay=(it.n+" "+(it.d||"")+" "+(it.f||"")+" "+it.u+" "+(s?s.name+" "+s.short:"")+" "+(it.kn||"")).toLowerCase();
+  G.items.forEach(function(it){var k=norm(it.u);if(seen[k]||it.trash||it.shelf)return;var s=SER[it.s];var hay=(it.n+" "+(it.d||"")+" "+(it.f||"")+" "+it.u+" "+(s?s.name+" "+s.short:"")+" "+(it.kn||"")).toLowerCase();
     if(words.every(function(w){return hay.indexOf(w)>=0})){seen[k]=1;hits.push(it)}});
   hits.sort(function(a,b){return (b.n.toLowerCase().indexOf(words[0])===0)-(a.n.toLowerCase().indexOf(words[0])===0)||score(b)-score(a)});
   var by={},orderK=["campaign","pick","bnipick","team","comic","rongtree","bni","jarvis","milestone",""];hits.forEach(function(it){(by[it.s]=by[it.s]||[]).push(it)});
@@ -512,11 +558,119 @@ function liveState(){
   }).catch(function(){});
 }
 
+
+/* ── 整理資料（雲端共用）＋懷舊模式 ── */
+var MODE="auto",MG={m:{},gone:[],mode:"auto"},CATN={},CATORDER=[],LTAB="all",SEL={},LOPEN={};
+G.cats.forEach(function(c){CATN[c.id]=c.name;CATORDER.push(c.id)});
+var SK2CAT={rongtree:"rongtree",bni:"bni",bnipick:"bni",comic:"story",jarvis:"jarvis",campaign:"course"};
+var MGAPI="/api/go/state";
+try{var c0=JSON.parse(lsGet("go::mg")||"null");if(c0&&c0.m)MG=c0}catch(e){}
+function toast(msg){var el=$("#toast");el.textContent=msg;el.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(function(){el.style.display="none"},3200)}
+function applyManage(){
+  var m=MG.m||{};
+  G.items.forEach(function(it){var k=norm(it.u);
+    if(it.n0===undefined){it.n0=it.n;it.k0=it.k||SK2CAT[it.s]||"todo"}
+    var o=m[k]||{};it.n=o.n||it.n0;it.k=(o.c&&CATN[o.c])?o.c:it.k0;it.kn=CATN[it.k]||"待分類";
+    it.fav=!!o.fav;it.shelf=!!o.shelf;it.trash=!!o.trash;it.ov=!!(o.n||o.c)});
+  var seen={},lists={};CATORDER.forEach(function(id){lists[id]=[]});
+  G.items.forEach(function(it,i){var k=norm(it.u);if(seen[k]||it.trash||it.shelf)return;seen[k]=1;(lists[it.k]||lists.todo).push(i)});
+  G.cats=CATORDER.map(function(id){var L=lists[id].sort(function(a,b){return (G.items[b].h||0)-(G.items[a].h||0)});return {id:id,name:CATN[id],i:L}});
+}
+function renderFav(){
+  var seen={},L=G.items.filter(function(it){var k=norm(it.u);if(!it.fav||it.trash||seen[k])return false;seen[k]=1;return true});
+  $("#favSec").hidden=!L.length;$("#favList").innerHTML=L.map(function(it){return itemHTML(it,{force:1})}).join("");
+}
+function renderAll(){
+  applyManage();renderFresh();renderHot();renderFav();renderTiles();renderCats();
+  if(/^#s=/.test(location.hash)&&MODE!=="legacy"){var mm=location.hash.match(/^#s=([a-z]+)/);if(mm&&SER[mm[1]])renderSeries(mm[1])}
+  if(MODE==="legacy")renderLegacy();
+}
+function mgMerge(patch){
+  var m=MG.m=MG.m||{};
+  Object.keys(patch.m||{}).forEach(function(u){var ch=patch.m[u],cur=m[u]=m[u]||{};
+    Object.keys(ch).forEach(function(k){var v=ch[k];if(k==="n"||k==="c"){if(v==null||v==="")delete cur[k];else cur[k]=v}else if(v)cur[k]=1;else delete cur[k]});
+    if(!Object.keys(cur).length)delete m[u]});
+  var g={};(MG.gone||[]).forEach(function(u){g[u]=1});(patch.gone_add||[]).forEach(function(u){g[u]=1});(patch.gone_del||[]).forEach(function(u){delete g[u]});MG.gone=Object.keys(g);
+  if(patch.mode)MG.mode=patch.mode;
+}
+function pending(){try{return JSON.parse(lsGet("go::pending")||"[]")}catch(e){return []}}
+function flush(){
+  var q=pending();if(!q.length)return Promise.resolve();
+  var patch=q[0];
+  return fetch(MGAPI,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({patch:patch})}).then(function(r){if(!r.ok)throw r.status;return r.json()}).then(function(){
+    var rest=pending();rest.shift();lsSet("go::pending",JSON.stringify(rest));return flush()}).catch(function(){toast("網路不通，已先存在這台電腦，連上後會自動同步到雲端")});
+}
+function mgPatch(patch){
+  mgMerge(patch);lsSet("go::mg",JSON.stringify(MG));
+  var q=pending();q.push(patch);lsSet("go::pending",JSON.stringify(q));
+  renderAll();flush();
+}
+function loadManage(){
+  return flush().then(function(){return getJSON(MGAPI)}).then(function(r){
+    if(pending().length)return;  // 還有沒送出的改動，不拿雲端舊資料蓋掉
+    MG=r.data||MG;lsSet("go::mg",JSON.stringify(MG));
+    var want=MG.mode==="legacy"?"legacy":"auto";if(want!==MODE)setMode(want,true);else renderAll();
+  }).catch(function(){renderAll()});
+}
+function setMode(md,fromServer){
+  MODE=md;var on=md==="legacy";
+  $("#modeBtn").textContent=on?"回到自動模式":"切換懷舊模式";$("#modeBtn").classList.toggle("on",on);$("#modeBtn").setAttribute("aria-pressed",on?"true":"false");
+  if(on){$("#home").hidden=true;$("#view").hidden=true;res.hidden=true;$("#legacy").hidden=false;SEL={};renderAll();window.scrollTo(0,0)}
+  else{$("#legacy").hidden=true;q.value="";qx.hidden=true;SEL={};renderAll();route(false);window.scrollTo(0,0)}
+  if(!fromServer&&MG.mode!==md)mgPatch({mode:md});
+}
+$("#modeBtn").addEventListener("click",function(){setMode(MODE==="legacy"?"auto":"legacy")});
+
+/* 懷舊模式：勾選整理 */
+function uniq(filterFn){var seen={},out=[];G.items.forEach(function(it){var k=norm(it.u);if(seen[k])return;seen[k]=1;if(filterFn(it))out.push(it)});return out}
+function lrow(it){var k=norm(it.u),tags=[];if(it.fav)tags.push("⭐");if(it.shelf)tags.push("📦");if(it.n!==it.n0)tags.push("已改名");if(it.k!==it.k0)tags.push("已改分類");
+  return '<div class="lr"><input type="checkbox" data-k="'+esc(k)+'"'+(SEL[k]?" checked":"")+' aria-label="選取「'+esc(it.n)+'」"><a href="'+esc(it.u)+'" target="_blank" rel="noopener" data-u="'+esc(it.u)+'">'+esc(it.n)+'</a><span class="lt">'+tags.join(" ")+(LTAB!=="all"?(tags.length?"・":"")+esc(it.kn):"")+"</span></div>"}
+function renderLegacy(){
+  var v=q.value.trim().toLowerCase().replace(/\s+/g," "),words=v?v.split(" "):[];
+  var hit=function(it){if(!words.length)return true;var h=(it.n+" "+it.u+" "+(it.kn||"")).toLowerCase();return words.every(function(w){return h.indexOf(w)>=0})};
+  var tabs={all:function(it){return !it.trash&&!it.shelf},fav:function(it){return it.fav&&!it.trash},shelf:function(it){return it.shelf&&!it.trash},trash:function(it){return it.trash}};
+  var cnt={};Object.keys(tabs).forEach(function(k){cnt[k]=uniq(tabs[k]).length});
+  $$("#lbar .tab").forEach(function(b){var n={all:"全部",fav:"⭐ 收藏",shelf:"📦 備而不用",trash:"🗑 垃圾桶"}[b.dataset.tab];b.textContent=n+" "+cnt[b.dataset.tab];b.classList.toggle("on",b.dataset.tab===LTAB)});
+  var L=uniq(function(it){return tabs[LTAB](it)&&hit(it)}),h="";
+  if(LTAB==="all"){
+    CATORDER.forEach(function(id){var g=L.filter(function(it){return it.k===id});if(!g.length)return;
+      h+='<details class="lg" data-c="'+id+'"'+((LOPEN[id]||words.length)?" open":"")+'><summary>'+esc(CATN[id])+" · "+g.length+" 項</summary>"+g.map(lrow).join("")+"</details>"})
+  }else h+=L.length?L.map(lrow).join(""):'<p class="empty">這裡還沒有作品。</p>';
+  if(!L.length&&LTAB==="all")h='<p class="empty">沒有找到。</p>';
+  $("#lbody").innerHTML=h;
+  $$("#lbody details.lg").forEach(function(d){d.addEventListener("toggle",function(){LOPEN[d.dataset.c]=d.open})});
+  $$("#lbody .lr input").forEach(function(c){c.addEventListener("change",function(){if(c.checked)SEL[c.dataset.k]=1;else delete SEL[c.dataset.k];updBar()})});
+  var opts='<option value="">移到分類…</option>'+CATORDER.map(function(id){return '<option value="'+id+'">'+esc(CATN[id])+"</option>"}).join("")+'<option value="__auto">↩ 還原成自動分類</option>';
+  if($("#lcat").dataset.built!=="1"){$("#lcat").innerHTML=opts;$("#lcat").dataset.built="1"}
+  $("#ltrash").textContent=LTAB==="trash"?"♻️ 從垃圾桶還原":"🗑 移到垃圾桶";
+  updBar();
+}
+function selKeys(){return Object.keys(SEL)}
+function updBar(){
+  var n=selKeys().length;$("#lsel").textContent="已選 "+n+" 項";
+  ["lcat","lfav","lshelf","ltrash"].forEach(function(id){$("#"+id).disabled=!n});$("#lren").disabled=n!==1;
+  var one=n&&selKeys().every(function(k){return (MG.m[k]||{}).fav}),sh=n&&selKeys().every(function(k){return (MG.m[k]||{}).shelf});
+  $("#lfav").textContent=one?"⭐ 取消收藏":"⭐ 收藏";$("#lshelf").textContent=sh?"📦 取消備而不用":"📦 備而不用";
+}
+function batch(ch,msg){var m={};selKeys().forEach(function(k){m[k]=ch});var n=selKeys().length;SEL={};mgPatch({m:m});toast(msg.replace("{n}",n))}
+$$("#lbar .tab").forEach(function(b){b.addEventListener("click",function(){LTAB=b.dataset.tab;SEL={};renderLegacy()})});
+$("#lcat").addEventListener("change",function(){var v=this.value;this.value="";if(!v)return;
+  if(v==="__auto")batch({c:null},"已還原 {n} 項的自動分類");else batch({c:v},"已把 {n} 項移到「"+CATN[v]+"」")});
+$("#lren").addEventListener("click",function(){var k=selKeys()[0],it=G.items.filter(function(x){return norm(x.u)===k})[0];if(!it)return;
+  var nn=window.prompt("新名稱（留空＝還原原本的名稱）：",it.n);if(nn===null)return;nn=nn.trim();
+  var m={};m[k]={n:nn&&nn!==it.n0?nn:null};SEL={};mgPatch({m:m});toast(nn?"已更名":"已還原原名")});
+$("#lfav").addEventListener("click",function(){var add=!selKeys().every(function(k){return (MG.m[k]||{}).fav});batch({fav:add},add?"已收藏 {n} 項":"已取消收藏 {n} 項")});
+$("#lshelf").addEventListener("click",function(){var add=!selKeys().every(function(k){return (MG.m[k]||{}).shelf});batch({shelf:add},add?"已把 {n} 項放進「備而不用」":"已把 {n} 項拿回來")});
+$("#ltrash").addEventListener("click",function(){if(LTAB==="trash")batch({trash:false},"已從垃圾桶還原 {n} 項");else batch({trash:true},"已把 {n} 項移到垃圾桶（可以還原，不是刪除）")});
+$("#lall").addEventListener("click",function(){$$("#lbody .lr input").forEach(function(c){c.checked=true;SEL[c.dataset.k]=1});updBar()});
+$("#lnone").addEventListener("click",function(){SEL={};$$("#lbody .lr input").forEach(function(c){c.checked=false});updBar()});
+document.addEventListener("visibilitychange",function(){if(!document.hidden)loadManage()});
+
 /* ── 開始 ── */
 $("#hubs").innerHTML=G.hubs.map(function(h){return '<a href="'+esc(h.u)+'" target="_blank" rel="noopener" data-u="'+esc(h.u)+'"><b>'+esc(h.n)+"</b><span>"+esc(h.d)+"</span></a>"}).join("");
 $("#built").textContent="分類資料整理於 "+G.built+"；點擊排行與最新作品每次打開即時更新。";
-renderFresh();renderHot();renderTiles();renderCats();renderMarquee(G.newest);route(false);watchRv();intro();
-liveClicks();liveState();
+applyManage();renderFresh();renderHot();renderFav();renderTiles();renderCats();renderMarquee(G.newest);route(false);watchRv();intro();
+liveClicks();liveState().then(function(){renderAll()});loadManage();
 if(!lsGet("go_tour")&&!navigator.webdriver&&!location.hash)setTimeout(startTour,RM?300:1500);
 })();
 </script>
