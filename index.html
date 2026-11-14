@@ -232,6 +232,11 @@ footer p{font-size:20px}
       <div class="tiles" id="tiles" style="margin-top:12px"></div>
     </section>
 
+    <section class="sec" id="catSec" aria-labelledby="catH">
+      <h2 id="catH" class="rv">📂 依分類找 <small>找不到就打開對的那一類，或直接用上面的搜尋</small></h2>
+      <div id="cats" style="margin-top:12px"></div>
+    </section>
+
     <section class="sec" aria-labelledby="newH">
       <h2 id="newH" class="rv">🆕 最新加入 <small>新上架的作品會自動出現</small></h2>
       <div class="mq" id="mq" style="margin-top:12px"><div class="mq-t" id="mqT"></div></div>
@@ -335,6 +340,15 @@ function renderHot(){
 
 /* ── 六大系列卡 ── */
 function count(s){var n=s.more.length;s.groups.forEach(function(g){n+=g.i.length});return n}
+function renderCats(){
+  if(!G.cats)return;var el=$("#cats");if(!el)return;
+  el.innerHTML=G.cats.filter(function(c){return c.i.length}).map(function(c){
+    var warn=c.id==="todo"?' style="border-color:#e0584a"':"";
+    return '<details class="more" data-c="'+c.id+'"'+warn+'><summary>'+esc(c.name)+' · '+c.i.length+' 項'+(c.id==="todo"?'（還沒分好，請告訴軍師）':"")+'</summary><div class="list"></div></details>'}).join("");
+  $$("#cats details").forEach(function(d){d.addEventListener("toggle",function(){
+    if(!d.open||d.dataset.done)return;d.dataset.done=1;var c=G.cats.filter(function(x){return x.id===d.dataset.c})[0];
+    $(".list",d).innerHTML=c.i.map(function(i){return itemHTML(G.items[i])}).join("")})});
+}
 function renderTiles(){
   var order=["team","campaign","pick","bnipick","comic","rongtree","bni","jarvis","milestone"];
   $("#tiles").innerHTML=order.map(function(id){var s=SER[id],big=id==="team",fam=!!s.family;
@@ -396,7 +410,7 @@ function doSearch(){
   var v=q.value.trim().toLowerCase().replace(/\s+/g," ");qx.hidden=!v;
   if(!v){clearSearch(true);return}
   var words=v.split(" "),seen={},hits=[];
-  G.items.forEach(function(it){var k=norm(it.u);if(seen[k])return;var s=SER[it.s];var hay=(it.n+" "+(it.d||"")+" "+(it.f||"")+" "+it.u+" "+(s?s.name+" "+s.short:"")).toLowerCase();
+  G.items.forEach(function(it){var k=norm(it.u);if(seen[k])return;var s=SER[it.s];var hay=(it.n+" "+(it.d||"")+" "+(it.f||"")+" "+it.u+" "+(s?s.name+" "+s.short:"")+" "+(it.kn||"")).toLowerCase();
     if(words.every(function(w){return hay.indexOf(w)>=0})){seen[k]=1;hits.push(it)}});
   hits.sort(function(a,b){return (b.n.toLowerCase().indexOf(words[0])===0)-(a.n.toLowerCase().indexOf(words[0])===0)||score(b)-score(a)});
   var by={},orderK=["campaign","pick","bnipick","team","comic","rongtree","bni","jarvis","milestone",""];hits.forEach(function(it){(by[it.s]=by[it.s]||[]).push(it)});
@@ -492,7 +506,7 @@ function liveState(){
 /* ── 開始 ── */
 $("#hubs").innerHTML=G.hubs.map(function(h){return '<a href="'+esc(h.u)+'" target="_blank" rel="noopener" data-u="'+esc(h.u)+'"><b>'+esc(h.n)+"</b><span>"+esc(h.d)+"</span></a>"}).join("");
 $("#built").textContent="分類資料整理於 "+G.built+"；點擊排行與最新作品每次打開即時更新。";
-renderFresh();renderHot();renderTiles();renderMarquee(G.newest);route(false);watchRv();intro();
+renderFresh();renderHot();renderTiles();renderCats();renderMarquee(G.newest);route(false);watchRv();intro();
 liveClicks();liveState();
 if(!lsGet("go_tour")&&!navigator.webdriver&&!location.hash)setTimeout(startTour,RM?300:1500);
 })();
