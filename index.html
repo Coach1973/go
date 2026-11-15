@@ -584,6 +584,7 @@ function renderAll(){
   applyManage();renderFresh();renderHot();renderFav();renderTiles();renderCats();
   if(/^#s=/.test(location.hash)&&MODE!=="legacy"){var mm=location.hash.match(/^#s=([a-z]+)/);if(mm&&SER[mm[1]])renderSeries(mm[1])}
   if(MODE==="legacy")renderLegacy();
+  watchRv();
 }
 function mgMerge(patch){
   var m=MG.m=MG.m||{};
