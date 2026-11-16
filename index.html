@@ -261,6 +261,12 @@ footer p{font-size:20px}
       <div class="tiles" id="tiles" style="margin-top:12px"></div>
     </section>
 
+    <section class="sec" id="rankSec" aria-labelledby="rankH">
+      <h2 id="rankH" class="rv">🏆 被打開次數排行榜 <small>六大系列全部網頁，不分類，前 12 名</small></h2>
+      <p class="hint rv">次數＝網頁實際被打開的次數（任何人、任何裝置都算）＋從這個入口點進去的次數</p>
+      <div class="hot" id="rank"></div>
+    </section>
+
     <section class="sec" id="catSec" aria-labelledby="catH">
       <h2 id="catH" class="rv">📂 依分類找 <small>找不到就打開對的那一類，或直接用上面的搜尋</small></h2>
       <div id="cats" style="margin-top:12px"></div>
@@ -348,7 +354,7 @@ var SER={};G.series.forEach(function(s){SER[s.id]=s});
 var PH={campaign:"#26300f",team:"#3a2a12",rongtree:"#1f3a26",bni:"#3a1a1a",comic:"#3a2630",jarvis:"#16283a",milestone:"#3a2a14",pick:"#12303a",bnipick:"#3a2216"};
 function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function norm(u){u=String(u).trim().replace(/^https?:\/\//,"").split("#")[0];var i=u.indexOf("/"),h=i<0?u:u.slice(0,i),r=i<0?"":u.slice(i+1);return (h+"/"+r.split("?")[0]).replace(/\/+$/,"").toLowerCase()}
-function score(it){return (it.h||0)*2+(it.c||0)}
+function score(it){return (it.h||0)+(it.c||0)}
 function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 
@@ -390,6 +396,14 @@ function renderHot(){
   $("#hot").innerHTML=list.map(function(p,i){var it=p.it,s=SER[it.s]||{color:"#e8c170",short:"其他作品"};
     var m=p.lb?esc(p.lb):((it.h?("打開 "+it.h+" 次"):("點過 "+it.c+" 次"))+"・"+esc(s.short));
     return '<a class="hb'+(p.lb?' pin':'')+'" style="--c:'+s.color+'" href="'+esc(it.u)+'" target="_blank" rel="noopener" data-u="'+esc(it.u)+'"><span class="rk">'+(i+1)+'</span><span class="n">'+esc(it.n)+'</span><span class="m">'+m+"</span></a>"}).join("");
+}
+
+/* ── 被打開次數排行榜：六大系列全部網頁，不分類，前 12 名（教練 11/16） ── */
+function renderRank(){
+  var el=$("#rank");if(!el)return;var seen={};
+  var list=G.items.filter(function(it){return it.s&&score(it)>0&&!it.trash&&!it.shelf}).sort(function(a,b){return score(b)-score(a)}).filter(function(it){var k=norm(it.u);if(seen[k])return false;seen[k]=1;return true}).slice(0,12);
+  el.innerHTML=list.map(function(it,i){var s=SER[it.s]||{color:"#e8c170",short:"其他作品"};
+    return '<a class="hb" style="--c:'+s.color+'" href="'+esc(it.u)+'" target="_blank" rel="noopener" data-u="'+esc(it.u)+'"><span class="rk">'+(i+1)+'</span><span class="n">'+esc(it.n)+'</span><span class="m">'+score(it)+" 次・"+esc(s.short)+"</span></a>"}).join("");
 }
 
 /* ── 六大系列卡 ── */
@@ -540,8 +554,13 @@ function liveClicks(){
   return Promise.all(["","worksmap::","go::"].map(function(p){return getJSON(API+"click-counts"+(p?"?prefix="+encodeURIComponent(p):"")).then(function(c){return [p,c]}).catch(function(){return [p,null]})})).then(function(rs){
     if(!rs[0][1])return;var cn={};
     rs.forEach(function(r){var p=r[0],c=r[1];if(!c)return;Object.keys(c).forEach(function(k){var u=p?k.slice(p.length):k;var n=norm(u);cn[n]=(cn[n]||0)+(+c[k]||0)})});
-    G.items.forEach(function(it){var v=cn[norm(it.u)];if(v!=null)it.c=v});renderHot();
+    G.items.forEach(function(it){var v=cn[norm(it.u)];if(v!=null)it.c=v});renderHot();renderRank();
   });
+}
+function liveOpens(){  /* 網頁被打開次數即時讀（教練 11/16）；抓不到就用打包時的數字 */
+  return getJSON("/api/curated/open-counts").then(function(c){
+    if(!c)return;G.items.forEach(function(it){var v=c[norm(it.u)];if(v!=null&&!/curated\/go$/.test(norm(it.u)))it.h=v});renderHot();renderRank();
+  }).catch(function(){});
 }
 function liveState(){
   return getJSON(API+"state").then(function(st){
@@ -581,7 +600,7 @@ function renderFav(){
   $("#favSec").hidden=!L.length;$("#favList").innerHTML=L.map(function(it){return itemHTML(it,{force:1})}).join("");
 }
 function renderAll(){
-  applyManage();renderFresh();renderHot();renderFav();renderTiles();renderCats();
+  applyManage();renderFresh();renderHot();renderRank();renderFav();renderTiles();renderCats();
   if(/^#s=/.test(location.hash)&&MODE!=="legacy"){var mm=location.hash.match(/^#s=([a-z]+)/);if(mm&&SER[mm[1]])renderSeries(mm[1])}
   if(MODE==="legacy")renderLegacy();
   watchRv();
@@ -670,8 +689,8 @@ document.addEventListener("visibilitychange",function(){if(!document.hidden)load
 /* ── 開始 ── */
 $("#hubs").innerHTML=G.hubs.map(function(h){return '<a href="'+esc(h.u)+'" target="_blank" rel="noopener" data-u="'+esc(h.u)+'"><b>'+esc(h.n)+"</b><span>"+esc(h.d)+"</span></a>"}).join("");
 $("#built").textContent="分類資料整理於 "+G.built+"；點擊排行與最新作品每次打開即時更新。";
-applyManage();renderFresh();renderHot();renderFav();renderTiles();renderCats();renderMarquee(G.newest);route(false);watchRv();intro();
-liveClicks();liveState().then(function(){renderAll()});loadManage();
+applyManage();renderFresh();renderHot();renderRank();renderFav();renderTiles();renderCats();renderMarquee(G.newest);route(false);watchRv();intro();
+liveClicks();liveOpens();liveState().then(function(){renderAll()});loadManage();
 if(!lsGet("go_tour")&&!navigator.webdriver&&!location.hash)setTimeout(startTour,RM?300:1500);
 })();
 </script>
