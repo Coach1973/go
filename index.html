@@ -233,7 +233,7 @@ footer p{font-size:20px}
       <div class="flash" aria-hidden="true"></div>
       <div class="hero-txt">
         <h1><span class="rl"><span>一個入口，</span></span><span class="rl"><span>找到所有作品</span></span></h1>
-        <p class="stats"><span><span class="odo" id="odoAll" aria-hidden="true"></span><span class="sr" id="odoAllSr"></span> 件作品</span><span>6 大系列</span><span>常用依近 75 天自動排序</span></p>
+        <p class="stats"><span><span class="odo" id="odoAll" aria-hidden="true"></span><span class="sr" id="odoAllSr"></span> 件作品</span><span>6 大系列</span><span>常用依網頁被打開次數自動排序</span></p>
       </div>
     </div>
   </section>
@@ -247,7 +247,7 @@ footer p{font-size:20px}
 
     <section class="sec" id="hotSec" aria-labelledby="hotH">
       <h2 id="hotH" class="rv">🔥 最常用</h2>
-      <p class="hint rv">前 10 個是您指定的常用順序；後面再依兩台電腦近 75 天開過幾天自動補上</p>
+      <p class="hint rv">前 10 個是您指定的常用順序；後面依網頁實際被打開的次數自動補上（任何人、任何裝置都算）</p>
       <div class="hot" id="hot"></div>
     </section>
 
@@ -275,7 +275,7 @@ footer p{font-size:20px}
       <details class="logic" id="logic">
         <summary>📐 這個入口是怎麼分的（反向推理結果）</summary>
         <h3>我盤點了什麼</h3>
-        <p>大樹作品集 19 個分類 274 項、my-tools 5 類 45 項、作品分類表 9 類 260 件、Claude 報告 37 份，去掉重複共 <b id="lgAll">366</b> 件；再加上您 Chrome 近 75 天的開啟紀錄（只算您自己的網站）和每一次點擊。</p>
+        <p>大樹作品集 19 個分類 274 項、my-tools 5 類 45 項、作品分類表 9 類 260 件、Claude 報告 37 份，去掉重複共 <b id="lgAll">366</b> 件；再加上每一頁實際被打開的次數和每一次點擊。</p>
         <h3>找到的脈絡：原本同時用了三把尺</h3>
         <ul>
           <li><b>哪個計劃</b>：BNI、榮樹下、佩佩老師、團隊計劃</li>
@@ -360,7 +360,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 function itemHTML(it,opt){
   opt=opt||{};if(!opt.force&&(it.trash||it.shelf))return "";var s=SER[it.s],c=s?s.color:"#e8c170";
   var meta=[];if(it.d)meta.push(esc(it.d));if(opt.date&&it.t)meta.unshift('<span class="dt">'+esc(it.t)+'</span>');
-  if(it.h)meta.push("近 75 天開過 "+it.h+" 天");else if(it.c)meta.push("點過 "+it.c+" 次");
+  if(it.h)meta.push("被打開 "+it.h+" 次");else if(it.c)meta.push("點過 "+it.c+" 次");
   if(opt.where)meta.push(s?s.short:esc(it.f||"其他作品"));
   return '<a class="it" style="--c:'+c+'" href="'+esc(it.u)+'" target="_blank" rel="noopener" data-u="'+esc(it.u)+'"><span class="n">'+esc(it.n)+(it.nw?'<span class="tag">新</span>':"")+'</span>'+(meta.length?'<span class="d">'+meta.join("　")+"</span>":"")+"</a>";
 }
@@ -388,7 +388,7 @@ function renderHot(){
   var fu={};(G.fresh||[]).slice(0,12).forEach(function(f){fu[norm(f.u)]=1});var seen={},auto=G.items.filter(function(it){return it.s&&score(it)>0&&!pu[it.u]&&!fu[norm(it.u)]&&!it.trash&&!it.shelf}).sort(function(a,b){return score(b)-score(a)}).filter(function(it){var k=norm(it.u);if(seen[k])return false;seen[k]=1;return true}).slice(0,Math.max(0,12-pins.length));
   var list=pins.concat(auto.map(function(it){return {it:it}}));
   $("#hot").innerHTML=list.map(function(p,i){var it=p.it,s=SER[it.s]||{color:"#e8c170",short:"其他作品"};
-    var m=p.lb?esc(p.lb):((it.h?("開過 "+it.h+" 天"):("點過 "+it.c+" 次"))+"・"+esc(s.short));
+    var m=p.lb?esc(p.lb):((it.h?("打開 "+it.h+" 次"):("點過 "+it.c+" 次"))+"・"+esc(s.short));
     return '<a class="hb'+(p.lb?' pin':'')+'" style="--c:'+s.color+'" href="'+esc(it.u)+'" target="_blank" rel="noopener" data-u="'+esc(it.u)+'"><span class="rk">'+(i+1)+'</span><span class="n">'+esc(it.n)+'</span><span class="m">'+m+"</span></a>"}).join("");
 }
 
@@ -516,7 +516,7 @@ function intro(){
 function uniqCount(){var s={};G.items.forEach(function(it){s[norm(it.u)]=1});return Object.keys(s).length}
 
 /* ── ④ 亮點＋雷射說明卡（第一次來才出現；右上角「?」可再看） ── */
-var steps=[["#q","找不到？直接打字","打作品名稱的任何一個字，一次搜尋全部作品——連人名、網址都找得到。"],["#hotSec","最常用，照您的順序","前 10 個是您指定的常用項目，後面依聯想 Comet＋Mac Chrome 近 75 天開過幾天自動補上。"],["#tiles","六大系列","點任何一張卡，裡面依「每天用／後台／作品與報告」分好了。虛線框的漫畫，跟團隊計劃是同一脈絡。"]],si=0;
+var steps=[["#q","找不到？直接打字","打作品名稱的任何一個字，一次搜尋全部作品——連人名、網址都找得到。"],["#hotSec","最常用，照您的順序","前 10 個是您指定的常用項目，後面依網頁實際被打開的次數自動補上。"],["#tiles","六大系列","點任何一張卡，裡面依「每天用／後台／作品與報告」分好了。虛線框的漫畫，跟團隊計劃是同一脈絡。"]],si=0;
 var tour=$("#tour");
 function showStep(){var st=steps[si],el=$(st[0]);if(!el){endTour();return}
   el.scrollIntoView({block:"center",behavior:RM?"auto":"smooth"});
