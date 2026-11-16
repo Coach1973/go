@@ -385,7 +385,7 @@ function renderHot(){
   /* 教練親口排的常用置頂（G.pin）排最前面，後面再補自動排序的，共 12 格 */
   var pins=(G.pin||[]).map(function(p){return {it:G.items[p[0]],lb:p[1]}}).filter(function(p){return p.it&&!p.it.trash&&!p.it.shelf}),pu={};
   pins.forEach(function(p){pu[p.it.u]=1});
-  var seen={},auto=G.items.filter(function(it){return it.s&&score(it)>0&&!pu[it.u]&&!it.trash&&!it.shelf}).sort(function(a,b){return score(b)-score(a)}).filter(function(it){var k=norm(it.u);if(seen[k])return false;seen[k]=1;return true}).slice(0,Math.max(0,12-pins.length));
+  var fu={};(G.fresh||[]).slice(0,12).forEach(function(f){fu[norm(f.u)]=1});var seen={},auto=G.items.filter(function(it){return it.s&&score(it)>0&&!pu[it.u]&&!fu[norm(it.u)]&&!it.trash&&!it.shelf}).sort(function(a,b){return score(b)-score(a)}).filter(function(it){var k=norm(it.u);if(seen[k])return false;seen[k]=1;return true}).slice(0,Math.max(0,12-pins.length));
   var list=pins.concat(auto.map(function(it){return {it:it}}));
   $("#hot").innerHTML=list.map(function(p,i){var it=p.it,s=SER[it.s]||{color:"#e8c170",short:"其他作品"};
     var m=p.lb?esc(p.lb):((it.h?("開過 "+it.h+" 天"):("點過 "+it.c+" 次"))+"・"+esc(s.short));
