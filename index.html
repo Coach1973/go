@@ -245,9 +245,14 @@ footer p{font-size:20px}
       <div class="hot" id="fresh"></div>
     </section>
 
+    <section class="sec" aria-labelledby="newH">
+      <h2 id="newH" class="rv">🆕 最新加入 <small>新上架的作品會自動出現</small></h2>
+      <div class="mq" id="mq" style="margin-top:12px"><div class="mq-t" id="mqT"></div></div>
+    </section>
+
     <section class="sec" id="hotSec" aria-labelledby="hotH">
       <h2 id="hotH" class="rv">🔥 最常用</h2>
-      <p class="hint rv">前 10 個是您指定的常用順序；後面依網頁實際被打開的次數自動補上（任何人、任何裝置都算）</p>
+      <p class="hint rv">前面是您指定的常用順序；後面依被打開的次數自動補上，只算行銷／活動頁和您個人常用的工具（任何人、任何裝置都算）</p>
       <div class="hot" id="hot"></div>
     </section>
 
@@ -270,11 +275,6 @@ footer p{font-size:20px}
     <section class="sec" id="catSec" aria-labelledby="catH">
       <h2 id="catH" class="rv">📂 依分類找 <small>找不到就打開對的那一類，或直接用上面的搜尋</small></h2>
       <div id="cats" style="margin-top:12px"></div>
-    </section>
-
-    <section class="sec" aria-labelledby="newH">
-      <h2 id="newH" class="rv">🆕 最新加入 <small>新上架的作品會自動出現</small></h2>
-      <div class="mq" id="mq" style="margin-top:12px"><div class="mq-t" id="mqT"></div></div>
     </section>
 
     <section class="sec" aria-label="這個入口是怎麼分的">
@@ -387,11 +387,14 @@ function renderFresh(){
 }
 
 /* ── 最常用 ── */
+/* 教練 2026-11-16：自動補位只算「行銷／活動頁」和「教練個人常用工具」；頁面自己已有點擊排行的（百人導師、顧問師天團）不用在這裡排 */
+var HOTK={course:1,jarvis:1,tool:1},HOTS={campaign:1,bnipick:1,jarvis:1};
+function hotOk(it){return !/mentor100\.bymyway|\/curated\/skyteam/.test(it.u)&&!!(HOTK[it.k]||HOTS[it.s])}
 function renderHot(){
   /* 教練親口排的常用置頂（G.pin）排最前面，後面再補自動排序的，共 12 格 */
   var pins=(G.pin||[]).map(function(p){return {it:G.items[p[0]],lb:p[1]}}).filter(function(p){return p.it&&!p.it.trash&&!p.it.shelf}),pu={};
   pins.forEach(function(p){pu[p.it.u]=1});
-  var fu={};(G.fresh||[]).slice(0,12).forEach(function(f){fu[norm(f.u)]=1});var seen={},auto=G.items.filter(function(it){return it.s&&score(it)>0&&!pu[it.u]&&!fu[norm(it.u)]&&!it.trash&&!it.shelf}).sort(function(a,b){return score(b)-score(a)}).filter(function(it){var k=norm(it.u);if(seen[k])return false;seen[k]=1;return true}).slice(0,Math.max(0,12-pins.length));
+  var fu={};(G.fresh||[]).slice(0,12).forEach(function(f){fu[norm(f.u)]=1});var seen={},auto=G.items.filter(function(it){return hotOk(it)&&score(it)>0&&!pu[it.u]&&!fu[norm(it.u)]&&!it.trash&&!it.shelf}).sort(function(a,b){return score(b)-score(a)}).filter(function(it){var k=norm(it.u);if(seen[k])return false;seen[k]=1;return true}).slice(0,Math.max(0,12-pins.length));
   var list=pins.concat(auto.map(function(it){return {it:it}}));
   $("#hot").innerHTML=list.map(function(p,i){var it=p.it,s=SER[it.s]||{color:"#e8c170",short:"其他作品"};
     var m=p.lb?esc(p.lb):((it.h?("打開 "+it.h+" 次"):("點過 "+it.c+" 次"))+"・"+esc(s.short));
