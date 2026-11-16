@@ -337,7 +337,7 @@ footer p{font-size:20px}
   <div class="card"><b id="tT"></b><p id="tP"></p><div class="row"><button type="button" class="skip" id="tSkip">略過</button><span id="tN" style="color:var(--mu)"></span><button type="button" id="tNext">下一步</button></div></div>
 </div>
 
-<script src="data.js"></script>
+<script>document.write('<script src="data.js?v='+Math.floor(Date.now()/60000)+'"><\/script>')</script>
 <script>
 (function(){
 "use strict";
