@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#0b0b0c">
 <meta name="apple-mobile-web-app-title" content="大樹入口">
-<meta name="description" content="大樹教練的總入口：六大系列、最常用排行、全部作品一次搜尋。">
+<meta name="description" content="大樹教練的總入口：七大系列、最常用排行、全部作品一次搜尋。">
 <title>大樹入口</title>
 <link rel="icon" href="images/icon-64.png" type="image/png">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
@@ -87,7 +87,7 @@ img{display:block;max-width:100%}
 .hb .m{font-size:20px;color:var(--mu);margin-top:auto}
 .rk{position:absolute;right:10px;top:8px;font-size:20px;font-weight:900;color:var(--c,var(--gold));opacity:.9}
 
-/* ── 六大系列卡（⑭ 圖片先佔位、載入才淡入，不跳版） ── */
+/* ── 七大系列卡（⑭ 圖片先佔位、載入才淡入，不跳版） ── */
 .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 @media(min-width:900px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .tile{position:relative;display:flex;flex-direction:column;border-radius:var(--r);overflow:hidden;background:var(--s1);border:1px solid var(--line);text-decoration:none;color:inherit;text-align:left;transition:transform .2s,border-color .2s}
@@ -262,12 +262,12 @@ footer p{font-size:20px}
     </section>
 
     <section class="sec" id="tileSec" aria-labelledby="tileH">
-      <h2 id="tileH" class="rv">六大系列 <small>點進去，分好類的都在裡面</small></h2>
+      <h2 id="tileH" class="rv">七大系列 <small>點進去，分好類的都在裡面</small></h2>
       <div class="tiles" id="tiles" style="margin-top:12px"></div>
     </section>
 
     <section class="sec" id="rankSec" aria-labelledby="rankH">
-      <h2 id="rankH" class="rv">🏆 被打開次數排行榜 <small>六大系列全部網頁，不分類，前 12 名</small></h2>
+      <h2 id="rankH" class="rv">🏆 被打開次數排行榜 <small>七大系列全部網頁，不分類，前 12 名</small></h2>
       <p class="hint rv">次數＝網頁實際被打開的次數（任何人、任何裝置都算）＋從這個入口點進去的次數</p>
       <div class="hot" id="rank"></div>
     </section>
@@ -291,7 +291,7 @@ footer p{font-size:20px}
         <p>同一個作品常同時符合兩三把尺（例如「BNI 的後台」），所以每次都要想「它放在哪」。作品集是您最常開的一頁（75 天裡有 29 天打開），但真正常點的大約只有 40 頁，不到全部的一成。</p>
         <h3>新的規則：只用一把尺</h3>
         <ul>
-          <li>大分類只看<b>「哪個系列」</b>——就是您指定的六大系列，漫畫跟團隊計劃放在一起（虛線框＝同一脈絡）。</li>
+          <li>大分類只看<b>「哪個系列」</b>——就是您指定的七大系列，漫畫跟團隊計劃放在一起（虛線框＝同一脈絡）。</li>
           <li>系列裡再分<b>「每天用／後台／作品與報告」</b>；「新、常用、封存」改成標籤，不再當分類。</li>
           <li>最常用的自動排最前面；找不到就直接打字，一次搜全部作品。</li>
         </ul>
@@ -351,7 +351,7 @@ var G=window.GO, API="/api/coach888/", P="go::";
 var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
 var RM=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
 var SER={};G.series.forEach(function(s){SER[s.id]=s});
-var PH={campaign:"#26300f",team:"#3a2a12",rongtree:"#1f3a26",bni:"#3a1a1a",comic:"#3a2630",jarvis:"#16283a",milestone:"#3a2a14",pick:"#12303a",bnipick:"#3a2216"};
+var PH={campaign:"#26300f",team:"#3a2a12",rongtree:"#1f3a26",bni:"#3a1a1a",comic:"#3a2630",jarvis:"#16283a",milestone:"#3a2a14",assoc:"#3a2a1a",pick:"#12303a",bnipick:"#3a2216"};
 function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function norm(u){u=String(u).trim().replace(/^https?:\/\//,"").split("#")[0];var i=u.indexOf("/"),h=i<0?u:u.slice(0,i),r=i<0?"":u.slice(i+1);return (h+"/"+r.split("?")[0]).replace(/\/+$/,"").toLowerCase()}
 function score(it){return (it.h||0)+(it.c||0)}
@@ -407,7 +407,7 @@ function renderHot(){
     mgPatch({gone_add:[b.dataset.u]})})});
 }
 
-/* ── 被打開次數排行榜：六大系列全部網頁，不分類，前 12 名（教練 11/16） ── */
+/* ── 被打開次數排行榜：七大系列全部網頁，不分類，前 12 名（教練 11/16） ── */
 function renderRank(){
   var el=$("#rank");if(!el)return;var seen={};
   var list=G.items.filter(function(it){return it.s&&score(it)>0&&!it.trash&&!it.shelf}).sort(function(a,b){return score(b)-score(a)}).filter(function(it){var k=norm(it.u);if(seen[k])return false;seen[k]=1;return true}).slice(0,12);
@@ -415,7 +415,7 @@ function renderRank(){
     return '<a class="hb" style="--c:'+s.color+'" href="'+esc(it.u)+'" target="_blank" rel="noopener" data-u="'+esc(it.u)+'"><span class="rk">'+(i+1)+'</span><span class="n">'+esc(it.n)+'</span><span class="m">'+score(it)+" 次・"+esc(s.short)+"</span></a>"}).join("");
 }
 
-/* ── 六大系列卡 ── */
+/* ── 七大系列卡 ── */
 function count(s){var n=0,v=function(i){var it=G.items[i];return it&&!it.trash&&!it.shelf};s.more.forEach(function(i){if(v(i))n++});s.groups.forEach(function(g){g.i.forEach(function(i){if(v(i))n++})});return n}
 function renderCats(){
   if(!G.cats)return;var el=$("#cats");if(!el)return;
@@ -427,7 +427,7 @@ function renderCats(){
     $(".list",d).innerHTML=c.i.map(function(i){return itemHTML(G.items[i])}).join("")})});
 }
 function renderTiles(){
-  var order=["team","campaign","pick","bnipick","comic","rongtree","bni","jarvis","milestone"];
+  var order=["team","campaign","assoc","pick","bnipick","comic","rongtree","bni","jarvis","milestone"];
   $("#tiles").innerHTML=order.map(function(id){var s=SER[id],big=id==="team",fam=!!s.family;
     var tools="";if(big){var g=s.groups[0];tools='<div class="tools3">'+g.i.map(function(i){var it=G.items[i];return '<a href="'+esc(it.u)+'" target="_blank" rel="noopener" data-u="'+esc(it.u)+'">'+(["🧩","🎨","✨"][g.i.indexOf(i)]||"•")+" "+esc(it.n)+"</a>"}).join("")+"</div>"}
     return '<div class="tile'+(big?" big":"")+(fam?" fam":"")+' rv" style="--c:'+s.color+';--pc:'+PH[id]+'">'+
@@ -491,7 +491,7 @@ function doSearch(){
   G.items.forEach(function(it){var k=norm(it.u);if(seen[k]||it.trash||it.shelf)return;var s=SER[it.s];var hay=(it.n+" "+(it.d||"")+" "+(it.f||"")+" "+it.u+" "+(s?s.name+" "+s.short:"")+" "+(it.kn||"")).toLowerCase();
     if(words.every(function(w){return hay.indexOf(w)>=0})){seen[k]=1;hits.push(it)}});
   hits.sort(function(a,b){return (b.n.toLowerCase().indexOf(words[0])===0)-(a.n.toLowerCase().indexOf(words[0])===0)||score(b)-score(a)});
-  var by={},orderK=["campaign","pick","bnipick","team","comic","rongtree","bni","jarvis","milestone",""];hits.forEach(function(it){(by[it.s]=by[it.s]||[]).push(it)});
+  var by={},orderK=["campaign","pick","bnipick","team","assoc","comic","rongtree","bni","jarvis","milestone",""];hits.forEach(function(it){(by[it.s]=by[it.s]||[]).push(it)});
   var h='<p class="rh">找到 '+hits.length+' 項 <small>（搜尋「'+esc(q.value.trim())+'」）</small></p>';
   if(!hits.length)h+='<p class="empty">沒有找到。換個關鍵字試試，例如人名的其中一個字、「後台」、「BNI」。</p>';
   orderK.forEach(function(k){var a=by[k];if(!a)return;var s=SER[k];
@@ -539,7 +539,7 @@ function intro(){
 function uniqCount(){var s={};G.items.forEach(function(it){s[norm(it.u)]=1});return Object.keys(s).length}
 
 /* ── ④ 亮點＋雷射說明卡（第一次來才出現；右上角「?」可再看） ── */
-var steps=[["#q","找不到？直接打字","打作品名稱的任何一個字，一次搜尋全部作品——連人名、網址都找得到。"],["#hotSec","最常用，照您的順序","前 10 個是您指定的常用項目，後面依網頁實際被打開的次數自動補上。"],["#tiles","六大系列","點任何一張卡，裡面依「每天用／後台／作品與報告」分好了。虛線框的漫畫，跟團隊計劃是同一脈絡。"]],si=0;
+var steps=[["#q","找不到？直接打字","打作品名稱的任何一個字，一次搜尋全部作品——連人名、網址都找得到。"],["#hotSec","最常用，照您的順序","前 10 個是您指定的常用項目，後面依網頁實際被打開的次數自動補上。"],["#tiles","七大系列","點任何一張卡，裡面依「每天用／後台／作品與報告」分好了。虛線框的漫畫，跟團隊計劃是同一脈絡。"]],si=0;
 var tour=$("#tour");
 function showStep(){var st=steps[si],el=$(st[0]);if(!el){endTour();return}
   el.scrollIntoView({block:"center",behavior:RM?"auto":"smooth"});
@@ -590,7 +590,7 @@ function liveState(){
 /* ── 整理資料（雲端共用）＋懷舊模式 ── */
 var MODE="auto",MG={m:{},gone:[],mode:"auto"},CATN={},CATORDER=[],LTAB="all",SEL={},LOPEN={};
 G.cats.forEach(function(c){CATN[c.id]=c.name;CATORDER.push(c.id)});
-var SK2CAT={rongtree:"rongtree",bni:"bni",bnipick:"bni",comic:"story",jarvis:"jarvis",campaign:"course"};
+var SK2CAT={rongtree:"rongtree",bni:"bni",bnipick:"bni",comic:"story",jarvis:"jarvis",campaign:"course",assoc:"assoc"};
 var MGAPI="/api/go/state";
 try{var c0=JSON.parse(lsGet("go::mg")||"null");if(c0&&c0.m)MG=c0}catch(e){}
 function toast(msg){var el=$("#toast");el.textContent=msg;el.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(function(){el.style.display="none"},3200)}
