@@ -79,7 +79,7 @@ img{display:block;max-width:100%}
 @media(min-width:760px){.hot{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .hb{position:relative;display:flex;flex-direction:column;gap:4px;padding:12px 12px 12px 18px;border-radius:14px;background:var(--s1);border:1px solid var(--line);text-decoration:none;min-height:96px;transition:transform .15s,border-color .15s}
 .hb::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:5px;border-radius:0 4px 4px 0;background:var(--c,var(--gold))}
-.hbw{position:relative}
+.hbw{position:relative}.hbw .hb{padding-right:44px}
 .hx{position:absolute;top:6px;right:6px;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--s1);color:var(--mu);font-size:22px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:2}
 .hx:hover,.hx:focus-visible{color:#fff;border-color:#e0584a;background:#5a2a26}
 .hb:hover,.hb:focus-visible{transform:translateY(-2px);border-color:var(--c,var(--gold))}
@@ -240,7 +240,7 @@ footer p{font-size:20px}
 
   <div class="wrap">
     <section class="sec" id="freshSec" aria-labelledby="freshH" hidden>
-      <h2 id="freshH" class="rv">🆕 最新的 12 個活動與行銷網頁</h2>
+      <h2 id="freshH" class="rv">🆕 最新的 16 個活動與行銷網頁</h2>
       <p class="hint rv">新活動會自動排到最前面、把最舊的擠掉；已經過期或不用參考的，按右上角 × 手動移除</p>
       <div class="hot" id="fresh"></div>
     </section>
@@ -374,9 +374,9 @@ function itemHTML(it,opt){
 /* ── 最近 7 天加入的新作品 ── */
 function freshGone(){var a=[];try{a=JSON.parse(lsGet("go::fresh-gone")||"[]")}catch(e){}return a.concat(MG.gone||[])}
 function renderFresh(){
-  /* 最新 12 個活動／行銷網頁（G.fresh 由新到舊）：新活動進來最舊的自動被擠掉；教練打叉的才手動消失（存在這個瀏覽器） */
+  /* 最新 16 個活動／行銷網頁（G.fresh 由新到舊）：新活動進來最舊的自動被擠掉；教練打叉的才手動消失（存在這個瀏覽器） */
   var gone=freshGone(),sec=$("#freshSec");
-  var list=(G.fresh||[]).slice(0,12).filter(function(f){return gone.indexOf(norm(f.u))<0});
+  var list=(G.fresh||[]).filter(function(f){return gone.indexOf(norm(f.u))<0}).slice(0,16);
   if(!list.length){sec.hidden=true;return}
   sec.hidden=false;
   $("#fresh").innerHTML=list.map(function(f,i){
@@ -391,14 +391,20 @@ function renderFresh(){
 var HOTK={course:1,jarvis:1,tool:1},HOTS={campaign:1,bnipick:1,jarvis:1};
 function hotOk(it){return !/mentor100\.bymyway|\/curated\/skyteam/.test(it.u)&&!!(HOTK[it.k]||HOTS[it.s])}
 function renderHot(){
-  /* 教練親口排的常用置頂（G.pin）排最前面，後面再補自動排序的，共 12 格 */
-  var pins=(G.pin||[]).map(function(p){return {it:G.items[p[0]],lb:p[1]}}).filter(function(p){return p.it&&!p.it.trash&&!p.it.shelf}),pu={};
-  pins.forEach(function(p){pu[p.it.u]=1});
-  var fu={};(G.fresh||[]).slice(0,12).forEach(function(f){fu[norm(f.u)]=1});var seen={},auto=G.items.filter(function(it){return hotOk(it)&&score(it)>0&&!pu[it.u]&&!fu[norm(it.u)]&&!it.trash&&!it.shelf}).sort(function(a,b){return score(b)-score(a)}).filter(function(it){var k=norm(it.u);if(seen[k])return false;seen[k]=1;return true}).slice(0,Math.max(0,12-pins.length));
+  /* 教練親口排的常用置頂（G.pin）排最前面，後面再補自動排序的，共 12 格；打 × 的不再出現，已在「最新 16 個」顯示的不重複 */
+  var gone=freshGone(),gk={};gone.forEach(function(u){gk[u]=1});
+  var pins=(G.pin||[]).map(function(p){return {it:G.items[p[0]],lb:p[1]}}).filter(function(p){return p.it&&!p.it.trash&&!p.it.shelf&&!gk[norm(p.it.u)]}),pu={};
+  var fu={};(G.fresh||[]).filter(function(f){return !gk[norm(f.u)]}).slice(0,16).forEach(function(f){fu[norm(f.u)]=1});
+  pins=pins.filter(function(p){return !fu[norm(p.it.u)]});
+  pins.forEach(function(p){pu[norm(p.it.u)]=1});
+  var seen={},auto=G.items.filter(function(it){var k=norm(it.u);return hotOk(it)&&score(it)>0&&!pu[k]&&!fu[k]&&!gk[k]&&!it.trash&&!it.shelf}).sort(function(a,b){return score(b)-score(a)}).filter(function(it){var k=norm(it.u);if(seen[k])return false;seen[k]=1;return true}).slice(0,Math.max(0,12-pins.length));
   var list=pins.concat(auto.map(function(it){return {it:it}}));
   $("#hot").innerHTML=list.map(function(p,i){var it=p.it,s=SER[it.s]||{color:"#e8c170",short:"其他作品"};
     var m=p.lb?esc(p.lb):((it.h?("打開 "+it.h+" 次"):("點過 "+it.c+" 次"))+"・"+esc(s.short));
-    return '<a class="hb'+(p.lb?' pin':'')+'" style="--c:'+s.color+'" href="'+esc(it.u)+'" target="_blank" rel="noopener" data-u="'+esc(it.u)+'"><span class="rk">'+(i+1)+'</span><span class="n">'+esc(it.n)+'</span><span class="m">'+m+"</span></a>"}).join("");
+    return '<div class="hbw"><a class="hb'+(p.lb?' pin':'')+'" style="--c:'+s.color+'" href="'+esc(it.u)+'" target="_blank" rel="noopener" data-u="'+esc(it.u)+'"><span class="rk">'+(i+1)+'</span><span class="n">'+esc(it.n)+'</span><span class="m">'+m+'</span></a>'+
+      '<button type="button" class="hx" data-u="'+esc(norm(it.u))+'" aria-label="移除「'+esc(it.n)+'」（不用參考了）" title="不用參考了，移除">×</button></div>'}).join("");
+  $$("#hot .hx").forEach(function(b){b.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();
+    mgPatch({gone_add:[b.dataset.u]})})});
 }
 
 /* ── 被打開次數排行榜：六大系列全部網頁，不分類，前 12 名（教練 11/16） ── */
