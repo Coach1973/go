@@ -281,7 +281,7 @@ footer p{font-size:20px}
       <details class="logic" id="logic">
         <summary>📐 這個入口是怎麼分的（反向推理結果）</summary>
         <h3>我盤點了什麼</h3>
-        <p>大樹作品集 19 個分類 274 項、my-tools 5 類 45 項、作品分類表 9 類 260 件、Claude 報告 37 份，去掉重複共 <b id="lgAll">366</b> 件；再加上每一頁實際被打開的次數和每一次點擊。</p>
+        <p>作品來自大樹作品集、my-tools、作品分類表、作品一覽、Claude 報告，去掉重複共 <b id="lgAll">366</b> 件、分 <span id="lgCats">12</span> 類（每週一自動體檢、沒說明的自動補一句）；再加上每一頁實際被打開的次數和每一次點擊。</p>
         <h3>找到的脈絡：原本同時用了三把尺</h3>
         <ul>
           <li><b>哪個計劃</b>：BNI、榮樹下、佩佩老師、團隊計劃</li>
@@ -528,7 +528,7 @@ function odo(el,n){var s=String(n);el.innerHTML=s.split("").map(function(){var b
 /* ── ⑬ 取景器開場（一天一次）＋⑪ 標題升起 ── */
 function intro(){
   var hero=$(".hero"),today=new Date().toISOString().slice(0,10),first=lsGet("go_intro")!==today&&!RM;
-  var total=uniqCount();$("#odoAllSr").textContent=total;$("#lgAll").textContent=total;
+  var total=uniqCount();$("#odoAllSr").textContent=total;$("#lgAll").textContent=total;if(G.stats&&G.stats.cats)$("#lgCats").textContent=G.stats.cats;
   if(!first){hero.classList.add("up");odo($("#odoAll"),total);return}
   lsSet("go_intro",today);hero.classList.add("intro");
   setTimeout(function(){hero.classList.add("focus")},120);
