@@ -488,7 +488,7 @@ function doSearch(){
   if(MODE==="legacy"){renderLegacy();return}
   if(!v){clearSearch(true);return}
   var words=v.split(" "),seen={},hits=[];
-  G.items.forEach(function(it){var k=norm(it.u);if(seen[k]||it.trash||it.shelf)return;var s=SER[it.s];var hay=(it.n+" "+(it.d||"")+" "+(it.f||"")+" "+it.u+" "+(s?s.name+" "+s.short:"")+" "+(it.kn||"")).toLowerCase();
+  G.items.forEach(function(it){var k=norm(it.u);if(seen[k]||it.trash||it.shelf)return;var s=SER[it.s];var hay=(it.n+" "+(it.d||"")+" "+(it.f||"")+" "+(it.a||"")+" "+it.u+" "+(s?s.name+" "+s.short:"")+" "+(it.kn||"")).toLowerCase();
     if(words.every(function(w){return hay.indexOf(w)>=0})){seen[k]=1;hits.push(it)}});
   hits.sort(function(a,b){return (b.n.toLowerCase().indexOf(words[0])===0)-(a.n.toLowerCase().indexOf(words[0])===0)||score(b)-score(a)});
   var by={},orderK=["campaign","pick","bnipick","team","assoc","comic","rongtree","bni","jarvis","milestone",""];hits.forEach(function(it){(by[it.s]=by[it.s]||[]).push(it)});
