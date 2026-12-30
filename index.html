@@ -212,6 +212,9 @@ footer a{color:var(--gold2)}
 footer p{font-size:20px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.rl>span{transform:none;opacity:1}.mq{overflow-x:auto}.hero-frame{transform:none!important;border-radius:0!important}}
+/* 手機：搜尋框獨立一整排，才看得到自己打的字（2026-12-31） */
+.sbox input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
+@media(max-width:640px){.top .wrap{flex-wrap:wrap;height:auto;padding-top:10px;padding-bottom:10px;row-gap:8px}.sbox{order:9;flex:0 0 100%}.top .mode{margin-left:auto}.grp{scroll-margin-top:134px}#legacy .bar{top:130px}}
 </style>
 </head>
 <body>
