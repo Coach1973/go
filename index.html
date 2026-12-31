@@ -219,13 +219,31 @@ footer p{font-size:20px}
 /* 手機：搜尋框獨立一整排，才看得到自己打的字（2026-12-31） */
 .sbox input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
 @media(max-width:640px){.top .wrap{flex-wrap:wrap;height:auto;padding-top:10px;padding-bottom:10px;row-gap:8px}.sbox{order:9;flex:0 0 100%}.top .mode{margin-left:auto}.grp{scroll-margin-top:134px}#legacy .bar{top:130px}}
+/* 請 AI 找（2026-12-31） */
+.sbox input{padding-right:188px}
+.sbox button#aiBtn{width:98px;right:5px;border-radius:18px;background:var(--gold2);color:#17130a;font-family:inherit;font-size:20px;font-weight:900;white-space:nowrap;padding:0;cursor:pointer}
+.sbox button#mic{right:107px;display:grid;place-items:center;padding:0;cursor:pointer}
+.sbox button#mic[hidden]{display:none}
+.sbox button#mic.on{background:#c0392b;color:#fff}
+.sbox button#qx{right:147px}
+.sbox button:focus-visible,.ai-login button:focus-visible,.ai-go:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media(max-width:640px){.sbox input{padding:0 160px 0 14px}.sbox button#aiBtn{width:72px}.sbox button#aiBtn span{display:none}.sbox button#mic{right:81px}.sbox button#qx{right:119px}}
+.ai-list{display:grid;gap:12px}
+.ai-list .it{padding:16px 18px}
+.ai-list .it .why{font-size:20px;line-height:1.5;color:var(--gold2)}
+.ai-say{font-size:21px;line-height:1.6;padding:6px 0 18px}
+.ai-login{display:grid;gap:12px;max-width:420px;padding:6px 0 40px}
+.ai-login label{display:grid;gap:4px;font-size:20px}
+.ai-login input{height:50px;border-radius:12px;border:1px solid var(--line);background:var(--s1);color:var(--tx);font:inherit;font-size:20px;padding:0 14px}
+.ai-login button,.ai-go{min-height:50px;border:0;border-radius:14px;background:var(--gold2);color:#17130a;font-family:inherit;font-size:20px;font-weight:900;padding:0 22px;cursor:pointer}
+.ai-login .err{color:#ffb4a8;font-size:20px;margin:0}
 </style>
 </head>
 <body>
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#" id="home-link" aria-label="回到大樹入口首頁">🌳<i>大樹入口</i></a>
-    <div class="sbox"><input id="q" type="search" placeholder="搜尋全部作品…" aria-label="搜尋全部作品（名稱、網址都可以）" autocomplete="off" enterkeyhint="search"><button type="button" id="qx" aria-label="清除搜尋" hidden>✕</button></div>
+    <div class="sbox"><input id="q" type="search" placeholder="打字找，或說一句話" aria-label="搜尋全部作品（名稱、網址都可以）" autocomplete="off" enterkeyhint="search"><button type="button" id="qx" aria-label="清除搜尋" hidden>✕</button><button type="button" id="mic" aria-label="用說的，請 AI 找" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button type="button" id="aiBtn" aria-label="請 AI 找"><span>請 </span>AI 找</button></div>
     <button type="button" class="mode" id="modeBtn" aria-pressed="false">切換懷舊模式</button>
     <button type="button" class="help" id="help" aria-label="怎麼用（說明導覽）">?</button>
   </div>
@@ -515,9 +533,10 @@ window.addEventListener("hashchange",function(){if(/^#g-/.test(location.hash))re
 $("#home-link").addEventListener("click",function(e){if(!location.hash){e.preventDefault();clearSearch();window.scrollTo(0,0)}});
 
 /* ── 搜尋全部作品 ── */
-var q=$("#q"),qx=$("#qx"),res=$("#results");
-function clearSearch(silent){q.value="";qx.hidden=true;res.hidden=true;res.innerHTML="";if(MODE==="legacy"){renderLegacy();return}var inView=/^#s=/.test(location.hash);$("#home").hidden=inView;$("#view").hidden=!inView;if(!silent)q.blur()}
+var q=$("#q"),qx=$("#qx"),res=$("#results"),aiSeq=0,aiPrev=[];
+function clearSearch(silent){aiSeq++;aiPrev=[];$("#legacy").hidden=MODE!=="legacy";q.value="";qx.hidden=true;res.hidden=true;res.innerHTML="";if(MODE==="legacy"){renderLegacy();return}var inView=/^#s=/.test(location.hash);$("#home").hidden=inView;$("#view").hidden=!inView;if(!silent)q.blur()}
 function doSearch(){
+  aiSeq++;$("#legacy").hidden=MODE!=="legacy";if(MODE==="legacy"){res.hidden=true;res.innerHTML=""}
   var v=q.value.trim().toLowerCase().replace(/\s+/g," ");qx.hidden=!v;
   if(MODE==="legacy"){renderLegacy();return}
   if(!v){clearSearch(true);return}
@@ -529,13 +548,49 @@ function doSearch(){
   hits.sort(function(a,b){return (b.n.toLowerCase().indexOf(words[0])===0)-(a.n.toLowerCase().indexOf(words[0])===0)||score(b)-score(a)});
   var by={},orderK=["campaign","pick","bnipick","team","assoc","comic","rongtree","bni","jarvis","milestone",""];hits.forEach(function(it){(by[it.s]=by[it.s]||[]).push(it)});
   var h='<p class="rh">找到 '+hits.length+' 項 <small>（搜尋「'+esc(q.value.trim())+'」）</small></p>';
-  if(!hits.length)h+='<p class="empty">沒有找到。換個關鍵字試試，例如人名的其中一個字、「後台」、「BNI」。</p>';
+  if(!hits.length)h+='<p class="empty">沒有找到。換個關鍵字試試，例如人名的其中一個字、「後台」、「BNI」。</p><button type="button" class="ai-go" data-ai>請 AI 照意思找</button>';
   orderK.forEach(function(k){var a=by[k];if(!a)return;var s=SER[k];
     h+='<h3 style="color:'+(s?s.color:"var(--mu)")+'">'+(s?esc(s.name):"其他作品")+" · "+a.length+'</h3><div class="list">'+a.slice(0,60).map(function(it){return itemHTML(it,{where:!s})}).join("")+"</div>"});
   res.innerHTML=h;res.hidden=false;$("#home").hidden=true;$("#view").hidden=true;
 }
 q.addEventListener("input",doSearch);q.addEventListener("keydown",function(e){if(e.key==="Escape")clearSearch()});
 qx.addEventListener("click",function(){clearSearch();q.focus()});
+
+/* ── 請 AI 找：口頭描述 → /api/go/ask（MiniMax，只給登入過的教練） ── */
+function aiPanel(h){res.innerHTML=h;res.hidden=false;$("#home").hidden=true;$("#view").hidden=true;$("#legacy").hidden=true;window.scrollTo(0,0)}
+function aiHead(t,v){return '<p class="rh">'+t+' <small>（「'+esc(v)+'」）</small></p>'}
+function aiLogin(v,err){
+  aiPanel('<p class="rh">先登入一次，之後一年免登入</p><form class="ai-login"><label>帳號<input name="user" autocomplete="username" autocapitalize="none" required></label><label>密碼<input name="password" type="password" autocomplete="current-password" required></label>'+(err?'<p class="err" role="alert">'+esc(err)+'</p>':'')+'<button type="submit">登入，繼續找</button></form>');
+  var f=$(".ai-login",res);f.elements.user.focus();
+  f.addEventListener("submit",function(e){e.preventDefault();var b=$("button",f);b.disabled=true;
+    fetch("/api/jarvis/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({user:f.elements.user.value,password:f.elements.password.value})}).then(function(r){return r.json()}).then(function(d){if(d.ok)askAI(v);else aiLogin(v,d.error||"登入沒有成功，請再試一次")}).catch(function(){aiLogin(v,"連不上網路，請再試一次")})});
+}
+function askAI(v){
+  v=String(v==null?q.value:v).trim();
+  if(!v){aiPanel('<p class="rh">想找什麼？</p><p class="ai-say">用您平常講話的方式就好，例如：「台積電辭職去養魚的那個人」。</p>');q.focus();return}
+  var my=++aiSeq;q.blur();qx.hidden=false;
+  aiPanel(aiHead("AI 正在找，大約 5 秒…",v));
+  fetch("/api/go/ask",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({q:v,prev:aiPrev})}).then(function(r){if(r.status===401)return {login:1};return r.json()}).then(function(d){
+    if(my!==aiSeq)return;
+    if(d.login){aiLogin(v);return}
+    if(!d.ok){aiPanel(aiHead("這次沒有找成",v)+'<p class="ai-say">'+esc(d.error||"請再按一次")+'</p><button type="button" class="ai-go" data-ai>再找一次</button>');return}
+    if(!d.picks.length){aiPrev=aiPrev.concat(v).slice(-3);aiPanel(aiHead("還沒找到",v)+'<p class="ai-say">'+esc(d.ask)+'<br>在上面補一句就好，我會接著剛才的線索找。</p>');q.value="";qx.hidden=true;return}
+    aiPrev=[];
+    aiPanel(aiHead("AI 找到 "+d.picks.length+" 個",v)+'<div class="ai-list">'+d.picks.map(function(p){return '<a class="it" href="'+esc(p.u)+'" target="_blank" rel="noopener" data-u="'+esc(p.u)+'"><span class="n">'+esc(p.n)+'</span>'+(p.why?'<span class="why">'+esc(p.why)+'</span>':'')+(p.d?'<span class="d">'+esc(p.d)+'</span>':'')+'</a>'}).join("")+'</div><p class="ai-say">不是這幾個？在上面換個說法再找一次。</p>');
+  }).catch(function(){if(my===aiSeq)aiPanel(aiHead("這次沒有找成",v)+'<p class="ai-say">連線中斷了，請再按一次。</p><button type="button" class="ai-go" data-ai>再找一次</button>')});
+}
+$("#aiBtn").addEventListener("click",function(){askAI()});
+res.addEventListener("click",function(e){if(e.target.closest("[data-ai]"))askAI()});
+(function(){var SR=window.SpeechRecognition||window.webkitSpeechRecognition,mic=$("#mic"),rec=null;if(!SR)return;mic.hidden=false;
+  mic.addEventListener("click",function(){
+    if(rec){rec.stop();return}
+    var said="",bad="";rec=new SR();rec.lang="zh-TW";rec.interimResults=true;
+    rec.onresult=function(e){said=[].map.call(e.results,function(r){return r[0].transcript}).join("");q.value=said};
+    rec.onerror=function(e){bad=e.error};
+    rec.onend=function(){rec=null;mic.classList.remove("on");q.placeholder=PHD;if(said)askAI(said);else if(bad!=="aborted")aiPanel('<p class="rh">沒有聽到聲音</p><p class="ai-say">'+(bad==="not-allowed"||bad==="service-not-allowed"?"瀏覽器還沒允許使用麥克風，請在網址列旁邊按「允許」。":"請再按一次麥克風，或直接打字。")+'</p>')};
+    var PHD=q.placeholder;q.value="";q.placeholder="請說，我在聽…";mic.classList.add("on");
+    try{rec.start()}catch(e){rec=null;mic.classList.remove("on");q.placeholder=PHD}
+  })})();
 
 /* ── ⑪ 區塊升起 ── */
 var io=("IntersectionObserver" in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{rootMargin:"0px 0px -8% 0px"}):null;
