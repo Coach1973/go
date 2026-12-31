@@ -444,8 +444,8 @@ function renderCats(){
 /* ── 想不起名字？照月份翻（教練 2026-12-31：「我不知道搜什麼關鍵字」）：排除個人品牌、後台、封存 ── */
 var BM=null,BK="";
 function renderBrowse(){
-  var el=$("#browse");if(!el)return;var skip={people:1,admin:1,archive:1,todo:1},seen={},by={};
-  G.items.forEach(function(it){var k=norm(it.u);if(!it.t||skip[it.k]||it.trash||it.shelf||seen[k])return;seen[k]=1;var m=it.t.slice(0,7);(by[m]=by[m]||[]).push(it)});
+  var el=$("#browse");if(!el)return;var skip={people:1,admin:1,todo:1},seen={},by={};
+  G.items.forEach(function(it){var k=norm(it.u);if(!it.t||skip[it.k]||(it.k==="archive"&&(it.f||"").indexOf("沒有上架的")<0)||it.trash||it.shelf||seen[k])return;seen[k]=1;var m=it.t.slice(0,7);(by[m]=by[m]||[]).push(it)});
   var now=new Date(Date.now()+288e5).toISOString().slice(0,7),ms=Object.keys(by).filter(function(m){return m<=now}).sort().reverse().slice(0,6);
   if(!ms.length){$("#browseSec").hidden=true;return}
   if(ms.indexOf(BM)<0)BM=ms[0];
